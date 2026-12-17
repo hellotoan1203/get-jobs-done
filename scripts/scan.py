@@ -275,11 +275,19 @@ def cmd_ats(args) -> dict:
 
 # --- merge and rank --------------------------------------------------------------
 def canonical_url(url: str | None) -> str | None:
+    """Drop tracking parameters; return None for anything but an http(s) link."""
     if not url:
         return None
-    parts = urllib.parse.urlsplit(url)
+    try:
+        parts = urllib.parse.urlsplit(url.strip())
+    except ValueError:
+        return None
+    if parts.scheme.lower() not in ("http", "https") or not parts.netloc or any(c in url for c in '<>"`\r\n'):
+        return None
     query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query) if not k.lower().startswith("utm_")]
-    return urllib.parse.urlunsplit((parts.scheme, parts.netloc.lower(), parts.path.rstrip("/"),
+    # Spaces and parentheses would break a Markdown link [title](url).
+    path = parts.path.rstrip("/").replace(" ", "%20").replace("(", "%28").replace(")", "%29")
+    return urllib.parse.urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path,
                                     urllib.parse.urlencode(query), ""))
 
 
@@ -345,8 +353,11 @@ def cmd_merge(args) -> dict:
                 continue
             if cutoff and hit.get("posted") and hit["posted"][:10] < cutoff:
                 continue
-            counts[source] = counts.get(source, 0) + 1
             url = canonical_url(hit["url"])
+            if url is None:
+                notes.append(f"{source}: skipped a hit with an unsafe or invalid link")
+                continue
+            counts[source] = counts.get(source, 0) + 1
             key = by_url.get(url) or job_key(hit)
             entry = merged.get(key)
             if entry is None:

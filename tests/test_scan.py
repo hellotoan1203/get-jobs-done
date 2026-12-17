@@ -71,6 +71,14 @@ class HelpersTest(unittest.TestCase):
         types = {f["type"] for f in scan.html_flags(raw)}
         self.assertIn("hidden_html", types)
 
+    def test_canonical_url_is_a_safe_link(self):
+        self.assertEqual(scan.canonical_url("HTTPS://Jobs.Example.com/a/b/?utm_source=x&id=7"),
+                         "https://jobs.example.com/a/b?id=7")
+        self.assertEqual(scan.canonical_url("https://x.com/job (senior)"), "https://x.com/job%20%28senior%29")
+        for bad in ("javascript:alert(1)", "data:text/html,hi", "ftp://x.com/a", "/relative/path",
+                    "https://x.com/a\"onmouseover=1", "https://x.com/<script>", None, ""):
+            self.assertIsNone(scan.canonical_url(bad), bad)
+
     def test_board_refs(self):
         refs = scan.board_refs([
             "https://boards.greenhouse.io/examplebank/jobs/4012345",
