@@ -91,11 +91,13 @@ You get:
 
 ### 5. Get your prep plan
 
+At the end of the analysis, GJD asks whether to build your prep plan. Say yes, or build it later:
+
 ```
 /gjd:plan <job-id>
 ```
 
-The job id is shown at the end of step 4. The plan lists what to work on in the first month, in three months and beyond, with concrete tasks and hours per week. It also lists the interview rounds and what each round tests.
+The plan lists what to work on in the first month, in three months and beyond, with concrete tasks and hours per week. It also lists the interview rounds and what each round tests.
 
 ### 6. Write your stories
 
