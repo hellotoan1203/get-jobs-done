@@ -1,7 +1,7 @@
 ---
 name: profile
 description: Create or update the Get Job Done (GJD) profile from the user's resume - skills, years, domains, achievements, target countries, salary expectations and languages - or add, remove and reorder the countries the user applies to. Use for /gjd:profile, or when the user asks GJD to read their CV or to change where they want to work.
-argument-hint: "<path to resume .pdf|.md|.txt> | markets [add <country or city> | remove <country> | primary <country>] [--lang <code>]"
+argument-hint: "<path to resume .pdf|.docx|.md|.txt> | markets [add <country or city> | remove <country> | primary <country>] [--lang <code>]"
 ---
 
 # /gjd:profile
@@ -48,7 +48,9 @@ setup check in `/gjd:profile`. Never compute scores or anchors yourself instead.
    - Offer to run the install command, and run it **only if the user agrees**. Never install anything silently.
    - Without Python, stop here. Without bash, continue: tell the user that GJD works, but without the hook checks.
 
-1. **Find the resume.** Take the path from the arguments. If there is none, ask for it. Accept PDF, Markdown or text. For `.docx`, ask the user to export it as PDF first. If `.gjd/profile.json` already exists, say so and ask whether to update it or start again.
+1. **Find the resume.** Take the path from the arguments. If there is none, ask for it. Accept PDF, Word `.docx`, Markdown or text. If `.gjd/profile.json` already exists, say so and ask whether to update it or start again.
+   - **`.docx`:** convert it first with `doc_text.py "<path>" --out ".gjd/tmp/resume-source.md"` and give the parser that file instead. Delete `.gjd/tmp/resume-source.md` after step 7: it still holds contact details. If the script says the file is an old `.doc`, has no text (only images) or is not a Word file, ask the user to save it as `.docx` or PDF.
+   - Other formats (`.doc`, `.odt`, `.pages`, images): ask the user to save it as `.docx` or PDF.
 
 2. **Prepare the data folder.** Data lives in `.gjd/` in the current project. If the project is a git repository and `.gitignore` does not already ignore `.gjd/`, add a line `.gjd/` to it and tell the user.
 

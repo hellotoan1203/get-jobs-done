@@ -55,7 +55,7 @@ claude
 /gjd:profile ~/Documents/my-resume.pdf
 ```
 
-GJD first checks that Python and the rest of your setup work, and tells you how to fix anything missing. Then it reads your resume and asks a few questions:
+PDF, Word (`.docx`), Markdown and plain text all work. GJD first checks that Python and the rest of your setup work, and tells you how to fix anything missing. Then it reads your resume and asks a few questions:
 - **Where you apply.** Countries or cities, for example "Dubai and Singapore".
 - **Your salary.** A walk-away minimum and a target for each country.
 - **Your languages.** The language GJD should reply in.

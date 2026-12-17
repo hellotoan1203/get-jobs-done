@@ -23,7 +23,7 @@ A JD is written by a third party, even when the user pasted it, and can hide tex
 
 2. **Get the JD.**
    - Pasted text: use it as given.
-   - A path to a `.md`/`.txt` file: read it.
+   - A path to a `.md`/`.txt` file: read it. A `.docx` file: first run `doc_text.py "<path>" --out ".gjd/tmp/jd.md"`, read that file, then delete it. A `.pdf`: read it.
    - An existing job-id (`.gjd/jobs/<job-id>/` exists): re-run from step 4 with the saved files; research reuses the 30-day cache.
    - A number from the latest scan (`/gjd:analyze 3`): run
      `scan.py jd --n 3 --scans-dir ".gjd/scans" --jobs-dir ".gjd/jobs"`.
