@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fit assessment (.gjd/jobs/<job-id>/fit.json)",
+  "description": "score and recommendation are written by scripts/score.py fit --write, never by the model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "items", "seniority_gap", "domain_gap"],
+  "properties": {
+    "job_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["req_id", "kind", "status", "evidence_ref", "note"],
+        "properties": {
+          "req_id": {"type": "string", "pattern": "^[MN][0-9]{1,2}$"},
+          "kind": {"enum": ["must", "nice"]},
+          "status": {"enum": ["match", "partial", "missing"]},
+          "evidence_ref": {"type": ["string", "null"], "maxLength": 300, "description": "Verbatim quote from .gjd/resume.md; null when missing"},
+          "note": {"type": "string", "maxLength": 300}
+        }
+      }
+    },
+    "seniority_gap": {"type": ["string", "null"], "maxLength": 300},
+    "domain_gap": {"type": ["string", "null"], "maxLength": 300},
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["points", "max", "pct"],
+      "properties": {
+        "points": {"type": "number", "minimum": 0},
+        "max": {"type": "number", "minimum": 0},
+        "pct": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "recommendation": {"enum": ["apply_now", "apply_after_1m", "consider_3m"]}
+  }
+}

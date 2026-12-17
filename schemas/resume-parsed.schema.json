@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "resume-parser subagent output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["language_resume", "headline", "years_experience", "level", "roles", "domains", "skills", "achievements", "resume_text"],
+  "properties": {
+    "language_resume": {"type": "string", "pattern": "^[a-z]{2}$"},
+    "headline": {"type": "string", "maxLength": 200},
+    "years_experience": {"type": "number", "minimum": 0, "maximum": 60},
+    "level": {"enum": ["intern", "junior", "mid", "senior", "lead", "principal", "manager", "director", "executive"]},
+    "roles": {"type": "array", "items": {"type": "string", "maxLength": 100}},
+    "domains": {"type": "array", "items": {"type": "string", "maxLength": 60}},
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "level"],
+        "properties": {
+          "name": {"type": "string", "maxLength": 80},
+          "level": {"type": "integer", "minimum": 0, "maximum": 4},
+          "years": {"type": ["number", "null"]},
+          "evidence": {"type": ["string", "null"], "maxLength": 300}
+        }
+      }
+    },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+          "text": {"type": "string", "maxLength": 300},
+          "metric": {"type": ["string", "null"], "maxLength": 100},
+          "evidence": {"type": ["string", "null"], "maxLength": 300}
+        }
+      }
+    },
+    "locations_mentioned": {"type": "array", "items": {"type": "string", "maxLength": 100}},
+    "resume_text": {"type": "string", "minLength": 50, "description": "Full resume as Markdown with contact details removed"},
+    "notes": {"type": "array", "items": {"type": "string", "maxLength": 300}}
+  }
+}

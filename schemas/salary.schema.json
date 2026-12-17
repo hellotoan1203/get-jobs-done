@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Market salary (.gjd/jobs/<job-id>/salary.json)",
+  "description": "Normalized to the profile's currency, period and basis. In the MVP the user supplies these numbers; salary-researcher fills them in a later version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["currency", "period", "basis", "p25", "p50", "p75", "p90", "sources", "confidence"],
+  "properties": {
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "period": {"enum": ["month", "year"]},
+    "basis": {"enum": ["gross", "net", "total_package"]},
+    "level": {"type": ["string", "null"], "maxLength": 60},
+    "p25": {"type": ["number", "null"], "minimum": 0},
+    "p50": {"type": ["number", "null"], "minimum": 0},
+    "p75": {"type": ["number", "null"], "minimum": 0},
+    "p90": {"type": ["number", "null"], "minimum": 0},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": {"type": "string", "maxLength": 120},
+          "url": {"type": ["string", "null"], "maxLength": 500},
+          "date": {"type": ["string", "null"], "maxLength": 30}
+        }
+      }
+    },
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "notes": {"type": "array", "items": {"type": "string", "maxLength": 300}}
+  }
+}

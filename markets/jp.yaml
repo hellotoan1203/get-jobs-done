@@ -1,0 +1,120 @@
+# GJD market pack: Japan
+# Plain data only (no free-form prompts). Reviewed packs are trusted input (tier T0).
+code: jp
+name: Japan
+locations: [Tokyo, Osaka, Yokohama, Fukuoka, Nagoya, Kyoto]
+# ISO 3166-1 alpha-2 codes this pack covers
+countries:
+  - JP
+
+defaults:
+  currency: JPY
+  period: year
+  basis: gross          # annual salary (nenshu) before tax and social insurance
+  # English-speaking tech companies interview in English; domestic companies in Japanese (use --lang ja).
+  mock_language: en
+
+salary_sources:
+  - name: doda average salary ranking
+    url: https://doda.jp/guide/heikin/
+  - name: OpenWork
+    url: https://www.openwork.jp/
+  - name: TokyoDev Developer Survey
+    url: https://www.tokyodev.com/
+  - name: Japan Dev
+    url: https://japan-dev.com/
+  - name: Robert Walters Japan Salary Survey
+    url: https://www.robertwalters.co.jp/
+  - name: Hays Japan Salary Guide
+    url: https://www.hays.co.jp/
+  - name: Levels.fyi
+    url: https://www.levels.fyi/
+
+job_boards:
+  - name: TokyoDev
+    domain: tokyodev.com
+  - name: Japan Dev
+    domain: japan-dev.com
+  - name: LinkedIn
+    domain: linkedin.com
+    region: jp
+  - name: doda
+    domain: doda.jp
+  - name: BizReach
+    domain: bizreach.jp
+  - name: Green
+    domain: green-japan.com
+  - name: Daijob
+    domain: daijob.com
+
+# --- /gjd:scan ---
+xray_sites:
+  - tokyodev.com/companies
+  - japan-dev.com/jobs
+  - green-japan.com/company
+  - daijob.com/en/jobs
+  - linkedin.com/jobs/view
+ats_boards: []
+jobspy_sites:
+  - indeed
+  - linkedin
+  - google
+jobspy_country_indeed: japan
+
+package:
+  components:
+    - id: base
+      note: Monthly base salary; offers usually state the annual total (nenshu). Ask how many months it is divided into.
+    - id: bonus
+      note: Often paid twice a year (summer and winter). Ask whether the annual figure includes it and whether it is tied to company results.
+    - id: overtime
+      note: Fixed overtime pay (minashi zangyo) may be built into the salary; ask how many hours it covers and how extra hours are paid.
+    - id: commuting
+      note: Commuting allowance is common and usually tax-free up to a limit.
+    - id: housing
+      note: Housing allowance or company housing.
+    - id: social_insurance
+      note: Health insurance, pension and employment insurance are mandatory; the employer pays about half.
+    - id: retirement
+      note: Retirement allowance (taishokukin) or a defined-contribution plan.
+    - id: relocation
+      note: Visa sponsorship, relocation and Japanese lessons for hires from abroad.
+  notes:
+    - Compare offers on the annual total, and check whether bonus and fixed overtime are inside it.
+    - The employer must give 30 days' notice of dismissal or pay in lieu (Labor Standards Act, Article 20).
+    - An employee on an open-ended contract may resign with two weeks' notice (Civil Code, Article 627); contracts often ask for one to three months.
+    - Salary reviews are usually yearly, often in April.
+    # Sources: https://laws.e-gov.go.jp/ (Labor Standards Act, Civil Code)
+
+# --- /gjd:offer ---
+offer_expected_components:
+  - base
+  - social_insurance
+  - commuting
+
+negotiation:
+  culture: Negotiation is more reserved than in the US; Japanese companies often have fixed pay grades, so ask which grade the offer is in. International and foreign tech companies negotiate more openly. Agents (recruiters) often negotiate for you.
+  tips:
+    - Ask for the breakdown of the annual total (base, bonus, fixed overtime) in writing.
+    - Ask which grade the offer is in and what the next grade pays.
+    - Relocation, visa support and a signing bonus can be easier to get than a higher base.
+    - If the employer names a number first, do not counter at once; reset it with market data, then give your number.
+
+# Domains GJD's researchers may fetch (subdomains included).
+webfetch_allowlist:
+  # salary and jobs
+  - doda.jp
+  - openwork.jp
+  - tokyodev.com
+  - japan-dev.com
+  - robertwalters.co.jp
+  - hays.co.jp
+  - green-japan.com
+  - bizreach.jp
+  - daijob.com
+  # company news, filings and law
+  - nikkei.com
+  - japantimes.co.jp
+  - jpx.co.jp
+  - e-gov.go.jp
+  - mhlw.go.jp

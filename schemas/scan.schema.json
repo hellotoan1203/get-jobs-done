@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Merged, ranked scan (.gjd/scans/<scan-id>.json), written by scripts/scan.py merge",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "scan_id", "created_at", "params", "stats", "jobs"],
+  "properties": {
+    "version": {"type": "integer", "enum": [1]},
+    "scan_id": {"type": "string", "pattern": "^\\d{6}-\\d{4}$"},
+    "created_at": {"type": "string"},
+    "params": {"type": "object"},
+    "stats": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "key", "title", "url", "match_pct", "new", "has_description"],
+        "properties": {
+          "n": {"type": "integer", "minimum": 1},
+          "key": {"type": "string"},
+          "title": {"type": "string", "maxLength": 200},
+          "company": {"type": ["string", "null"]},
+          "location": {"type": ["string", "null"]},
+          "url": {"type": "string"},
+          "sites": {"type": "array", "items": {"type": "string"}},
+          "sources": {"type": "array", "items": {"type": "string"}},
+          "posted": {"type": ["string", "null"]},
+          "remote": {"type": ["boolean", "null"]},
+          "salary": {"type": ["object", "null"]},
+          "match_pct": {"type": "integer", "minimum": 0, "maximum": 100},
+          "match_notes": {"type": "array", "items": {"type": "string"}},
+          "new": {"type": "boolean"},
+          "first_seen": {"type": "string"},
+          "injection_flags": {"type": "array", "items": {"type": "string"}},
+          "has_description": {"type": "boolean"},
+          "description": {"type": ["string", "null"]},
+          "snippet": {"type": ["string", "null"]},
+          "job_id": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

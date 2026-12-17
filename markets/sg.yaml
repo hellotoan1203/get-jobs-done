@@ -1,0 +1,117 @@
+# GJD market pack: Singapore
+# Plain data only (no free-form prompts). Reviewed packs are trusted input (tier T0).
+code: sg
+name: Singapore
+locations: [Singapore]
+# ISO 3166-1 alpha-2 codes this pack covers
+countries:
+  - SG
+
+defaults:
+  currency: SGD
+  period: month
+  basis: gross          # before employee CPF and income tax
+  mock_language: en
+
+salary_sources:
+  - name: Ministry of Manpower, Occupational Wage Tables
+    url: https://stats.mom.gov.sg/
+  - name: MyCareersFuture (job posts list salary ranges)
+    url: https://www.mycareersfuture.gov.sg/
+  - name: NodeFlair Salaries (tech)
+    url: https://nodeflair.com/salaries
+  - name: Hays Singapore Salary Guide
+    url: https://www.hays.com.sg/
+  - name: Robert Walters Singapore Salary Survey
+    url: https://www.robertwalters.com.sg/
+  - name: Michael Page Singapore Salary Guide
+    url: https://www.michaelpage.com.sg/
+  - name: Levels.fyi
+    url: https://www.levels.fyi/
+
+job_boards:
+  - name: MyCareersFuture
+    domain: mycareersfuture.gov.sg
+  - name: LinkedIn
+    domain: linkedin.com
+    region: sg
+  - name: JobStreet
+    domain: jobstreet.com
+  - name: NodeFlair
+    domain: nodeflair.com
+  - name: Glints
+    domain: glints.com
+  - name: Tech in Asia Jobs
+    domain: techinasia.com
+
+# --- /gjd:scan ---
+xray_sites:
+  - mycareersfuture.gov.sg/job
+  - sg.jobstreet.com/job
+  - nodeflair.com/jobs
+  - glints.com/sg/opportunities/jobs
+  - linkedin.com/jobs/view
+ats_boards: []
+jobspy_sites:
+  - indeed
+  - linkedin
+  - google
+jobspy_country_indeed: singapore
+
+package:
+  components:
+    - id: base
+      note: Monthly base salary, gross.
+    - id: aws
+      note: Annual Wage Supplement (13th month); common but not required by law. Ask whether it is contractual.
+    - id: bonus
+      note: Variable or performance bonus, often quoted in months of salary; ask the average payout.
+    - id: cpf
+      note: Employer CPF contribution for citizens and permanent residents (17% for most ages, up to the monthly wage ceiling). Employment Pass holders get no CPF, so compare their offers on gross pay.
+    - id: medical
+      note: Medical, dental and hospitalisation insurance.
+    - id: housing
+      note: Housing or relocation allowance, mostly for hires from abroad.
+    - id: equity
+      note: RSUs or options, mostly at tech companies.
+    - id: leave
+      note: Annual leave; the Employment Act minimum is low, 14 to 21 days is common in offers.
+  notes:
+    - Foreign hires need an Employment Pass, which has a minimum qualifying salary that rises with age and is higher in financial services, and must pass the COMPASS points test. Check the current figures on mom.gov.sg.
+    - An offer with the AWS is effectively 13 months of pay; compare annual totals.
+    - Notice periods of one to three months are common; they are set by the contract.
+    # Sources: CPF rates https://www.cpf.gov.sg/ ; Employment Pass https://www.mom.gov.sg/passes-and-permits/employment-pass
+
+# --- /gjd:offer ---
+offer_expected_components:
+  - base
+  - medical
+  - leave
+
+negotiation:
+  culture: Direct but polite. Recruiters often ask for your last drawn salary; you may give your expected range instead. Asking for 10-20% over your current pay when moving is common.
+  tips:
+    - Ask whether the AWS is guaranteed and whether the bonus is quoted in months.
+    - For Employment Pass holders, check that the offer clears the current qualifying salary with room to spare.
+    - Negotiate housing or relocation support separately if you move from abroad.
+    - If the employer names a number first, do not counter at once; reset it with market data, then give your number.
+
+# Domains GJD's researchers may fetch (subdomains included).
+webfetch_allowlist:
+  # salary and jobs
+  - mom.gov.sg
+  - mycareersfuture.gov.sg
+  - cpf.gov.sg
+  - nodeflair.com
+  - jobstreet.com
+  - glints.com
+  - hays.com.sg
+  - robertwalters.com.sg
+  - michaelpage.com.sg
+  # company news and filings
+  - straitstimes.com
+  - businesstimes.com.sg
+  - channelnewsasia.com
+  - techinasia.com
+  - sgx.com
+  - acra.gov.sg

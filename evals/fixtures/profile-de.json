@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "headline": "Data Engineer, 4 years in e-commerce and logistics",
+  "years_experience": 4,
+  "level": "mid",
+  "roles": [
+    "Data Engineer"
+  ],
+  "domains": [
+    "e-commerce",
+    "logistics"
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "level": 4,
+      "years": 4,
+      "evidence": "Built Airflow pipelines in Python"
+    },
+    {
+      "name": "Apache Airflow",
+      "level": 3,
+      "years": 3,
+      "evidence": "Built Airflow pipelines in Python"
+    },
+    {
+      "name": "dbt",
+      "level": 3,
+      "years": 2,
+      "evidence": "Moved nightly reporting from cron scripts to dbt models"
+    },
+    {
+      "name": "Apache Spark",
+      "level": 2,
+      "years": 2,
+      "evidence": "Wrote PySpark jobs on AWS EMR"
+    }
+  ],
+  "achievements": [
+    {
+      "text": "Built Airflow pipelines in Python that load 80 million order events a day"
+    }
+  ],
+  "markets": [
+    {
+      "code": "vn",
+      "country": "VN",
+      "location": "Hanoi, Vietnam",
+      "primary": true
+    },
+    {
+      "code": "sg",
+      "country": "SG",
+      "location": "Singapore",
+      "salary": {
+        "currency": "SGD",
+        "period": "month",
+        "basis": "gross",
+        "min": 6000,
+        "target": 7500
+      }
+    }
+  ],
+  "salary": {
+    "currency": "VND",
+    "period": "month",
+    "basis": "gross",
+    "min": 35000000,
+    "target": 45000000
+  },
+  "language": {
+    "resume": "en",
+    "reply": "en"
+  },
+  "resume_file": ".gjd/resume.md",
+  "updated_at": "2026-12-17"
+}

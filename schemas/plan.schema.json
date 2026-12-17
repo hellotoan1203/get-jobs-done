@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prep plan (.gjd/plans/<plan-id>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "plan_id", "job_id", "created_at", "market", "domain", "items"],
+  "properties": {
+    "version": {"type": "integer", "enum": [1]},
+    "plan_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,70}$"},
+    "job_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"},
+    "created_at": {"type": "string"},
+    "market": {"type": "string", "pattern": "^[a-z0-9-]{2,20}$"},
+    "country": {"type": ["string", "null"], "pattern": "^[A-Z]{2}$"},
+    "job_ids": {"type": "array", "maxItems": 20, "items": {"type": "string"}, "description": "plan --all: the jobs this plan covers"},
+    "domain": {"type": ["string", "null"], "maxLength": 60},
+    "summary": {"type": "string", "maxLength": 1000},
+    "skipped": {
+      "type": "array",
+      "description": "Requirements left out by the domain lock, with the reason",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["req_id", "reason"],
+        "properties": {
+          "req_id": {"type": "string", "maxLength": 10},
+          "reason": {"type": "string", "maxLength": 200}
+        }
+      }
+    },
+    "items": {"type": "array", "minItems": 1, "maxItems": 40, "items": {"$ref": "#/$defs/item"}}
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "skill", "source", "weight", "horizon", "level_now", "level_target", "weekly_hours", "tasks", "resources", "mock_checkpoints"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[HS][0-9]{1,2}$"},
+        "type": {"enum": ["hard", "soft"]},
+        "skill": {"type": "string", "maxLength": 100},
+        "source": {"enum": ["must_have_gap", "must_have_partial", "nice_to_have_gap", "soft_skill", "long_term"]},
+        "req_id": {"type": ["string", "null"], "pattern": "^[MN][0-9]{1,2}$"},
+        "req_refs": {
+          "type": "array",
+          "description": "plan --all: every job requirement this item covers",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["job_id", "req_id"],
+            "properties": {
+              "job_id": {"type": "string"},
+              "req_id": {"type": "string", "pattern": "^[MN][0-9]{1,2}$"}
+            }
+          }
+        },
+        "frequency": {"type": "integer", "minimum": 0, "description": "plan --all: number of jobs that need this item (set by scripts/plans.py)"},
+        "weight": {"type": "integer", "enum": [2, 3]},
+        "horizon": {"enum": ["1m", "3m", "open"]},
+        "level_now": {"type": "integer", "minimum": 0, "maximum": 4},
+        "level_target": {"type": "integer", "minimum": 1, "maximum": 4},
+        "weekly_hours": {"type": "number", "minimum": 0, "maximum": 40},
+        "tasks": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"type": "string", "maxLength": 300}},
+        "resources": {"type": "array", "maxItems": 8, "items": {"type": "string", "maxLength": 200}},
+        "mock_checkpoints": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"$ref": "#/$defs/checkpoint"}},
+        "progress": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["attempts", "last_score", "best_score", "status"],
+          "properties": {
+            "attempts": {"type": "integer", "minimum": 0},
+            "last_score": {"type": ["integer", "null"], "minimum": 0, "maximum": 4},
+            "best_score": {"type": ["integer", "null"], "minimum": 0, "maximum": 4},
+            "status": {"enum": ["not_started", "needs_work", "passing"]}
+          }
+        }
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["q_id", "prompt_seed", "rubric"],
+      "properties": {
+        "q_id": {"type": "string", "pattern": "^[HS][0-9]{1,2}-Q[0-9]{1,2}$"},
+        "prompt_seed": {"type": "string", "maxLength": 300},
+        "star": {"type": "boolean", "description": "Grade with STAR (soft skills)"},
+        "rubric": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["criteria", "levels"],
+          "properties": {
+            "criteria": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string", "maxLength": 200}},
+            "levels": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["4", "3", "2", "1", "0"],
+              "description": "A sample answer for each score",
+              "properties": {
+                "4": {"type": "string", "maxLength": 800},
+                "3": {"type": "string", "maxLength": 800},
+                "2": {"type": "string", "maxLength": 800},
+                "1": {"type": "string", "maxLength": 800},
+                "0": {"type": "string", "maxLength": 800}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

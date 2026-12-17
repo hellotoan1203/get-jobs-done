@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "headline": "Solution Architect, 9 years in banking payments",
+  "years_experience": 9,
+  "level": "senior",
+  "roles": [
+    "Solution Architect"
+  ],
+  "domains": [
+    "banking",
+    "payments"
+  ],
+  "skills": [
+    {
+      "name": "Java",
+      "level": 4,
+      "years": 8,
+      "evidence": "Migrated the card-authorization service to Java 17"
+    }
+  ],
+  "achievements": [
+    {
+      "text": "Reduced end-of-day settlement from 6 hours to 40 minutes"
+    }
+  ],
+  "markets": [
+    {
+      "code": "uae",
+      "country": "AE",
+      "location": "Dubai, United Arab Emirates",
+      "primary": true
+    },
+    {
+      "code": "generic",
+      "country": "SG",
+      "location": "Singapore"
+    }
+  ],
+  "salary": {
+    "currency": "AED",
+    "period": "month",
+    "basis": "total_package",
+    "min": 30000,
+    "target": 38000
+  },
+  "language": {
+    "resume": "en",
+    "reply": "en"
+  },
+  "resume_file": ".gjd/resume.md",
+  "updated_at": "2026-12-17"
+}

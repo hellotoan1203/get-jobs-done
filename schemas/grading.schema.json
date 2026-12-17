@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mock-grader output (.gjd/sessions/<plan-id>/<session-id>.grades.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["session_id", "grades"],
+  "properties": {
+    "session_id": {"type": "string"},
+    "grades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["q_id", "score", "quote", "rationale", "borderline"],
+        "properties": {
+          "q_id": {"type": "string", "maxLength": 20},
+          "score": {"type": "integer", "minimum": 0, "maximum": 4},
+          "quote": {"type": "string", "maxLength": 500, "description": "Verbatim words from the user's answer"},
+          "rationale": {"type": "string", "maxLength": 800},
+          "borderline": {"type": "boolean"},
+          "first_pass": {"type": "array", "maxItems": 2, "items": {"type": "integer", "minimum": 0, "maximum": 4}}
+        }
+      }
+    }
+  }
+}

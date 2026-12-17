@@ -1,0 +1,147 @@
+# GJD market pack: Europe (euro area)
+# Plain data only (no free-form prompts). Reviewed packs are trusted input (tier T0).
+# Covers euro countries. The UK has its own pack (uk); Switzerland, Poland, the Nordics outside
+# the euro, and others use generic until someone contributes a pack.
+code: eu
+name: Europe (euro area)
+locations: [Berlin, Munich, Hamburg, Amsterdam, Paris, Dublin, Madrid, Barcelona, Lisbon, Vienna, Brussels, Helsinki, Luxembourg, Tallinn, Milan]
+# ISO 3166-1 alpha-2 codes this pack covers
+countries:
+  - DE
+  - NL
+  - FR
+  - IE
+  - ES
+  - IT
+  - BE
+  - AT
+  - PT
+  - FI
+  - LU
+  - EE
+  - LV
+  - LT
+  - SK
+  - SI
+  - GR
+  - CY
+  - MT
+  - HR
+
+defaults:
+  currency: EUR
+  period: year
+  basis: gross          # annual gross before income tax and social contributions
+  mock_language: en
+
+salary_sources:
+  - name: Levels.fyi
+    url: https://www.levels.fyi/
+  - name: Glassdoor
+    url: https://www.glassdoor.com/Salaries/
+  - name: StepStone Gehaltsreport (Germany)
+    url: https://www.stepstone.de/
+  - name: Eurostat earnings statistics
+    url: https://ec.europa.eu/eurostat/web/labour-market/earnings
+  - name: Hays salary guides
+    url: https://www.hays.com/
+  - name: Michael Page salary guides
+    url: https://www.michaelpage.com/
+
+job_boards:
+  - name: LinkedIn
+    domain: linkedin.com
+  - name: StepStone
+    domain: stepstone.de
+  - name: XING
+    domain: xing.com
+  - name: Welcome to the Jungle
+    domain: welcometothejungle.com
+  - name: Arbeitnow
+    domain: arbeitnow.com
+  - name: Relocate.me
+    domain: relocate.me
+  - name: EURES
+    domain: eures.europa.eu
+
+# --- /gjd:scan ---
+xray_sites:
+  - linkedin.com/jobs/view
+  - stepstone.de/stellenangebote
+  - welcometothejungle.com/en/companies
+  - arbeitnow.com/jobs
+  - relocate.me
+  - jobs.personio.de
+  - join.com/companies
+  - jobs.smartrecruiters.com
+ats_boards: []
+jobspy_sites:
+  - indeed
+  - linkedin
+  - google
+# Several countries: /gjd:scan uses the profile market's country name for Indeed.
+jobspy_country_indeed: null
+
+package:
+  components:
+    - id: base
+      note: Annual gross salary. Ask in how many payments it is paid; 14 payments are usual in Austria, Portugal, Spain and Italy.
+    - id: bonus
+      note: Variable pay or bonus; ask the target and how it was paid out last year.
+    - id: holiday_allowance
+      note: Holiday pay; in the Netherlands it is at least 8% of salary by law and often quoted on top of the base.
+    - id: pension
+      note: Employer pension contribution (company pension in Germany, pension fund in the Netherlands).
+    - id: paid_leave
+      note: Paid leave; at least four weeks a year across the EU, 25 to 30 days is common for office jobs.
+    - id: equity
+      note: Stock options or virtual shares (VSOP), mostly at startups; ask how they are valued on exit.
+    - id: meal_vouchers
+      note: Meal vouchers or lunch allowance, common in Belgium, France and Italy.
+    - id: relocation
+      note: Relocation, visa support (EU Blue Card) and tax arrangements for hires from abroad.
+  notes:
+    - Compare annual gross figures; a 14-payment salary quoted per month is 14 times the monthly figure.
+    - Net pay differs a lot between countries for the same gross; compare net take-home when choosing between countries.
+    - The EU Blue Card has a minimum salary that differs by country and changes each year; check the official portal.
+    - Under the EU Pay Transparency Directive, where a country has put it into law, employers must give the starting pay range before the interview and may not ask your pay history.
+    - In Germany probation is at most six months, with two weeks' notice during it.
+    # Sources: Working Time Directive 2003/88/EC Art. 7; Pay Transparency Directive (EU) 2023/970 (transposition deadline 7 June 2026);
+    # BGB section 622(3); EU Blue Card https://immigration-portal.ec.europa.eu/ ; NL holiday allowance https://www.government.nl/
+
+# --- /gjd:offer ---
+offer_expected_components:
+  - base
+  - paid_leave
+  - pension
+
+negotiation:
+  culture: Negotiation is normal but moderate; employers expect a reasoned counter backed by market data, not repeated rounds. Job ads often state a range, and the range is the main reference.
+  tips:
+    - Say whether your number is annual gross, and in how many payments.
+    - Ask for the pay range; where the transparency law applies, the employer must give it.
+    - Extra leave days, remote work, a learning budget and relocation support are often easier to get than more base.
+    - For a move from outside the EU, check the Blue Card threshold and the time to get the visa.
+    - If the employer names a number first, do not counter at once; reset it with market data, then give your number.
+
+# Domains GJD's researchers may fetch (subdomains included).
+webfetch_allowlist:
+  # salary and jobs
+  - stepstone.de
+  - xing.com
+  - welcometothejungle.com
+  - arbeitnow.com
+  - relocate.me
+  - europa.eu
+  - destatis.de
+  - cbs.nl
+  - insee.fr
+  - make-it-in-germany.com
+  - government.nl
+  - hays.com
+  - michaelpage.com
+  # company news and registers
+  - handelsblatt.com
+  - ft.com
+  - sifted.eu
+  - northdata.com

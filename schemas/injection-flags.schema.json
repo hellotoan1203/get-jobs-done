@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Injection scan result (.gjd/jobs/<job-id>/jd.flags.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "source", "flags"],
+  "properties": {
+    "version": {"type": "integer", "enum": [1]},
+    "source": {"type": "string"},
+    "scanned_at": {"type": "string"},
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "line", "excerpt"],
+        "properties": {
+          "type": {"type": "string"},
+          "line": {"type": "integer", "minimum": 1},
+          "excerpt": {"type": "string", "maxLength": 200}
+        }
+      }
+    }
+  }
+}

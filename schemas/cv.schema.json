@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tailored CV (cv-tailor output; .gjd/jobs/<job-id>/cv.json)",
+  "description": "Every line points to verbatim evidence in .gjd/resume.md. scripts/tailor.py check enforces it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "language", "headline", "summary", "sections", "skills", "gaps_not_in_cv"],
+  "properties": {
+    "job_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"},
+    "language": {"type": "string", "pattern": "^[a-z]{2}$"},
+    "headline": {"type": "string", "maxLength": 120},
+    "summary": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "evidence_refs"],
+        "properties": {
+          "text": {"type": "string", "maxLength": 300},
+          "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "maxLength": 300}}
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["heading", "entries"],
+        "properties": {
+          "heading": {"type": "string", "maxLength": 60},
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["title", "bullets"],
+              "properties": {
+                "title": {"type": "string", "maxLength": 200, "description": "Role, employer and place as in the resume"},
+                "dates": {"type": ["string", "null"], "maxLength": 60},
+                "bullets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["text", "evidence_ref", "req_ids", "emphasis"],
+                    "properties": {
+                      "text": {"type": "string", "maxLength": 300},
+                      "evidence_ref": {"type": "string", "maxLength": 300},
+                      "req_ids": {"type": "array", "items": {"type": "string", "pattern": "^[MN][0-9]{1,2}$"}},
+                      "emphasis": {"type": "boolean", "description": "Moved up or reworded to target the JD; the mock will ask about it"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "skills": {"type": "array", "maxItems": 40, "items": {"type": "string", "maxLength": 60}},
+    "gaps_not_in_cv": {"type": "array", "items": {"type": "string", "pattern": "^[MN][0-9]{1,2}$"}, "description": "Requirements left out because the resume has no evidence; they belong in the plan"},
+    "notes": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 300}}
+  }
+}

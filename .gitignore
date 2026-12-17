@@ -1,0 +1,10 @@
+# GJD user data (resume, profile, plans, sessions) stays local
+.gjd/
+
+__pycache__/
+*.pyc
+.venv/
+dist/
+evals/.data/
+evals/.runs/
+evals/results/

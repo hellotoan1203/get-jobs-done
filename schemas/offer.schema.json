@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Extracted offer (offer-extractor output; .gjd/offers/<offer-id>/offer.json)",
+  "description": "Numbers exactly as the offer letter states them. scripts/offer.py converts and compares.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["offer_id", "company", "role", "currency", "components", "terms", "injection_flags"],
+  "properties": {
+    "offer_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,40}$"},
+    "job_id": {"type": ["string", "null"]},
+    "company": {"type": ["string", "null"], "maxLength": 120},
+    "role": {"type": ["string", "null"], "maxLength": 120},
+    "location": {"type": ["string", "null"], "maxLength": 120},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "start_date": {"type": ["string", "null"], "maxLength": 30},
+    "deadline": {"type": ["string", "null"], "maxLength": 30, "description": "Date by which the offer must be accepted, if stated"},
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "amount", "period", "guaranteed"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]{2,30}$", "description": "A component id from the market pack (basic, housing, transport, bonus…) or other"},
+          "label": {"type": "string", "maxLength": 80},
+          "amount": {"type": "number", "minimum": 0},
+          "currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
+          "period": {"enum": ["month", "year", "one_time"]},
+          "guaranteed": {"type": "boolean", "description": "false for discretionary or target-based pay"},
+          "note": {"type": ["string", "null"], "maxLength": 200}
+        }
+      }
+    },
+    "terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_type": {"type": ["string", "null"], "maxLength": 60},
+        "probation_months": {"type": ["number", "null"], "minimum": 0, "maximum": 24},
+        "notice_days": {"type": ["number", "null"], "minimum": 0, "maximum": 365},
+        "annual_leave_days": {"type": ["number", "null"], "minimum": 0, "maximum": 90},
+        "working_hours": {"type": ["string", "null"], "maxLength": 80},
+        "remote_policy": {"type": ["string", "null"], "maxLength": 120},
+        "other": {"type": "array", "maxItems": 15, "items": {"type": "string", "maxLength": 200}}
+      }
+    },
+    "conditions": {"type": "array", "maxItems": 15, "items": {"type": "string", "maxLength": 200}},
+    "injection_flags": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 200}},
+    "fx": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "rate"],
+        "properties": {
+          "from": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "to": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "rate": {"type": "number", "minimum": 0},
+          "url": {"type": ["string", "null"]},
+          "date": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}
