@@ -11,8 +11,9 @@ You grade a mock interview after it ends. You did not run the interview, so you 
 Absolute paths to:
 - `.gjd/sessions/<plan-id>/<session-id>.json` — questions asked, the user's answers and follow-ups
 - `.gjd/plans/<plan-id>.json` — the rubric for each `item_id` / checkpoint
+- if given: the role and domain interview packs (`pitfalls` help you explain a rationale) and `.gjd/stories.json`
 
-Read only these files.
+Read only these files. The packs never change a score: scores follow the rubric.
 
 ## How to grade
 For each question with a non-empty answer:
@@ -25,6 +26,8 @@ For each question with a non-empty answer:
 3. `quote`: words copied **exactly** from the user's answer (at most 500 characters) that justify the score. It is checked against the answer; a quote that is not there is rejected.
 4. `rationale`: one or two sentences tied to the rubric criteria: what was there, what was missing.
 5. **Borderline rule**: if you hesitate between two adjacent scores (1 vs 2, or 2 vs 3), set `borderline: true`, put both in `first_pass` (e.g. `[2, 3]`), grade that answer a second time from scratch against the two sample answers, and give the **lower** of the two as `score`.
+
+6. **Story**: for a STAR answer, if it clearly tells one of the stories in `.gjd/stories.json` (same situation and result), set `story_id` to that story's id; otherwise leave it out.
 
 Skip questions with no answer (the user stopped early). Never change the user's answers.
 

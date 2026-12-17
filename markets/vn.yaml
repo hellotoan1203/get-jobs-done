@@ -106,3 +106,35 @@ webfetch_allowlist:
   - e.vnexpress.net
   - hsx.vn
   - hnx.vn
+
+# --- /gjd:plan and /gjd:mock: interview rounds ---
+# A typical process for this market. A process stated in the JD, or reported for the company, replaces it.
+# Round types: recruiter_screen, assessment, coding, technical, system_design, case_study, take_home,
+# presentation, behavioral, hiring_manager, culture_fit, panel, executive, hr_final.
+interview_culture: Friendly but structured. Common steps are an HR call, a test (coding, English or IQ at some companies), a technical interview with the team lead, and a final with a manager where the offer is often discussed. Foreign companies may run a round in English.
+interview_rounds:
+  - type: recruiter_screen
+    name: HR call
+    interviewer: HR
+    focus: background, reason for change, expected salary (gross or net), notice period
+    duration_min: 20
+  - type: assessment
+    name: Test
+    interviewer: Online or on-site test
+    focus: coding test, English test, or logic test at some companies
+    duration_min: 60
+    optional: true
+  - type: technical
+    name: Technical interview
+    interviewer: Team lead or senior engineer
+    focus: depth in the stack, past projects, live coding or design questions
+    duration_min: 60
+  - type: hiring_manager
+    name: Manager interview
+    interviewer: Manager or director
+    focus: fit, career goals, salary discussion
+    duration_min: 45
+interview_tips:
+  - Say clearly whether your expected salary is gross or net.
+  - Prepare to explain your reason for leaving positively.
+  - For foreign companies, prepare a self-introduction and project stories in English.

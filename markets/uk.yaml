@@ -115,3 +115,35 @@ webfetch_allowlist:
   - bbc.co.uk
   - sifted.eu
   - uktech.news
+
+# --- /gjd:plan and /gjd:mock: interview rounds ---
+# A typical process for this market. A process stated in the JD, or reported for the company, replaces it.
+# Round types: recruiter_screen, assessment, coding, technical, system_design, case_study, take_home,
+# presentation, behavioral, hiring_manager, culture_fit, panel, executive, hr_final.
+interview_culture: Polite and understated, often through recruitment agencies. Competency-based questions are common, and larger employers score answers against set competencies.
+interview_rounds:
+  - type: recruiter_screen
+    name: Agency or recruiter call
+    interviewer: Recruiter or agency consultant
+    focus: background, notice period, right to work, salary expectations
+    duration_min: 30
+  - type: technical
+    name: Technical interview
+    interviewer: Engineer or team lead
+    focus: technical depth on your CV and the role's stack; sometimes live coding
+    duration_min: 60
+  - type: take_home
+    name: Take-home task
+    interviewer: Team
+    focus: a small realistic task, reviewed in the next round
+    duration_min: 120
+    optional: true
+  - type: panel
+    name: Final panel
+    interviewer: Hiring manager and one or two team members
+    focus: competencies, values, past examples, questions for them
+    duration_min: 60
+interview_tips:
+  - Use competency examples (STAR) with a clear result.
+  - Expect notice period and right-to-work questions early.
+  - Understate rather than oversell, but be specific about your own contribution.

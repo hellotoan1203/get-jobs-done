@@ -27,6 +27,7 @@ SCHEMA_DIR = Path(__file__).resolve().parent.parent / "schemas"
 # Paths relative to .gjd/; the first matching pattern wins.
 PATH_SCHEMAS = [
     ("profile.json", "profile"),
+    ("stories.json", "stories"),
     ("scans/*/*.json", "scan-hits"),
     ("scans/*.json", "scan"),
     ("jobs/*/jd.extracted.json", "jd-extracted"),

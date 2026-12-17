@@ -197,6 +197,54 @@ def yaml_list(text: str, key: str) -> list[str]:
     return items
 
 
+def _unquote(value: str) -> str:
+    value = re.sub(r"\s+#.*$", "", value).strip()
+    return value[1:-1] if len(value) > 1 and value[0] == value[-1] and value[0] in "'\"" else value
+
+
+def yaml_items(text: str, key: str) -> list[str]:
+    """Like yaml_list, but keeps whole lines ("data engineer", sentences)."""
+    items, inside = [], False
+    for line in text.splitlines():
+        if re.match(rf"^{re.escape(key)}\s*:\s*$", line):
+            inside = True
+            continue
+        if inside:
+            if re.match(r"^\S", line):
+                break
+            m = re.match(r"^\s+-\s+(.+?)\s*$", line)
+            if m and not m.group(1).startswith("#"):
+                items.append(_unquote(m.group(1)))
+    return items
+
+
+def yaml_dict_list(text: str, key: str) -> list[dict]:
+    """Read a top-level `key:` list of flat mappings (`- a: 1` / `  b: x`)."""
+    items, inside = [], False
+    for line in text.splitlines():
+        if re.match(rf"^{re.escape(key)}\s*:\s*$", line):
+            inside = True
+            continue
+        if not inside:
+            continue
+        if re.match(r"^\S", line):
+            break
+        m = re.match(r"^\s+-\s+([a-z_]+)\s*:\s*(.*)$", line)
+        if m:
+            items.append({m.group(1): _unquote(m.group(2))})
+            continue
+        m = re.match(r"^\s+([a-z_]+)\s*:\s*(.*)$", line)
+        if m and items:
+            items[-1][m.group(1)] = _unquote(m.group(2))
+    for item in items:
+        for k, v in item.items():
+            if re.fullmatch(r"\d+", v):
+                item[k] = int(v)
+            elif v in ("true", "false"):
+                item[k] = v == "true"
+    return items
+
+
 def yaml_scalar(text: str, key: str) -> str | None:
     """Read a top-level `key: value` scalar from a market pack."""
     for line in text.splitlines():

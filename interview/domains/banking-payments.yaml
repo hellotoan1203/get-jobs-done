@@ -1,0 +1,45 @@
+# GJD interview pack (domain). Plain data only; reviewed packs are trusted input (tier T0).
+code: banking-payments
+kind: domain
+name: Banking, payments and fintech
+matches:
+  - banking
+  - bank
+  - payments
+  - payment
+  - fintech
+  - cards
+  - lending
+  - wealth
+  - trading
+  - financial services
+  - capital markets
+probes:
+  - Correctness of money movement (no double charge, no lost transaction)
+  - Card and account flows (authorisation, clearing, settlement, reconciliation)
+  - Security and compliance (PCI DSS, KYC and AML, data residency)
+  - Legacy core banking integration and modernisation
+  - Availability and audit requirements, change control
+question_seeds:
+  - How do you make sure a payment is never charged twice when the client retries
+  - Design daily reconciliation between your ledger and the card scheme files
+  - Integrate a new digital channel with a legacy core banking system
+  - What changes in your design when the system falls under PCI DSS
+  - How would you detect suspicious transactions in near real time
+pitfalls:
+  - Treating money as floating point or ignoring rounding and currency
+  - No idempotency keys or ledger thinking (double-entry)
+  - Hand-waving compliance and audit trails
+  - Big-bang migration plans for core systems
+tips:
+  - Use ledger and idempotency language; explain how you would prove correctness
+  - Mention audit logs, four-eyes approval and change control where they apply
+  - Know the local payment rails of the market (for example instant payment schemes)
+terms:
+  - double-entry ledger
+  - idempotency key
+  - authorisation and capture
+  - reconciliation
+  - ISO 20022
+  - PSD2 (EU)
+  - KYC and AML

@@ -4,25 +4,66 @@
   "description": "Every claim carries a URL and a date. Built from web content, so all text is untrusted and length-limited.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["company", "fetched_at", "facts", "claims", "interview_reports", "injection_flags"],
+  "required": [
+    "company",
+    "fetched_at",
+    "facts",
+    "claims",
+    "interview_reports",
+    "injection_flags"
+  ],
   "properties": {
-    "company": {"type": "string", "maxLength": 120},
-    "company_slug": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,60}$"},
-    "fetched_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}"},
+    "company": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "company_slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,60}$"
+    },
+    "fetched_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+    },
     "facts": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "industry": {"$ref": "#/$defs/fact"},
-        "size": {"$ref": "#/$defs/fact"},
-        "ownership": {"$ref": "#/$defs/fact"},
-        "funding": {"$ref": "#/$defs/fact"},
-        "headquarters": {"$ref": "#/$defs/fact"},
-        "founded": {"$ref": "#/$defs/fact"}
+        "industry": {
+          "$ref": "#/$defs/fact"
+        },
+        "size": {
+          "$ref": "#/$defs/fact"
+        },
+        "ownership": {
+          "$ref": "#/$defs/fact"
+        },
+        "funding": {
+          "$ref": "#/$defs/fact"
+        },
+        "headquarters": {
+          "$ref": "#/$defs/fact"
+        },
+        "founded": {
+          "$ref": "#/$defs/fact"
+        }
       }
     },
-    "tech_stack": {"type": "array", "maxItems": 30, "items": {"type": "string", "maxLength": 60}},
-    "claims": {"type": "array", "maxItems": 40, "items": {"$ref": "#/$defs/claim"}},
+    "tech_stack": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "maxLength": 60
+      }
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
     "interview_reports": {
       "type": "array",
       "maxItems": 30,
@@ -30,43 +71,221 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["question", "url", "date"],
+        "required": [
+          "question",
+          "url",
+          "date"
+        ],
         "properties": {
-          "question": {"type": "string", "maxLength": 300},
-          "round": {"type": ["string", "null"], "maxLength": 80},
-          "role": {"type": ["string", "null"], "maxLength": 100},
-          "url": {"type": "string", "pattern": "^https?://", "maxLength": 500},
-          "date": {"type": "string", "maxLength": 30},
-          "date_kind": {"enum": ["published", "accessed"]}
+          "question": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "round": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 100
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "maxLength": 500
+          },
+          "date": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "date_kind": {
+            "enum": [
+              "published",
+              "accessed"
+            ]
+          }
         }
       }
     },
-    "injection_flags": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 200}},
-    "gaps": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 200}}
+    "injection_flags": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "interview_process": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "rounds",
+        "url"
+      ],
+      "description": "Hiring steps candidates report for this company (and role, if known)",
+      "properties": {
+        "rounds": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "recruiter_screen",
+                  "assessment",
+                  "coding",
+                  "technical",
+                  "system_design",
+                  "case_study",
+                  "take_home",
+                  "presentation",
+                  "behavioral",
+                  "hiring_manager",
+                  "culture_fit",
+                  "panel",
+                  "executive",
+                  "hr_final"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 60
+              }
+            }
+          }
+        },
+        "reports": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "maxLength": 500
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 30
+        }
+      }
+    }
   },
   "$defs": {
     "fact": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["value", "url", "date"],
+      "required": [
+        "value",
+        "url",
+        "date"
+      ],
       "properties": {
-        "value": {"type": "string", "maxLength": 200},
-        "url": {"type": "string", "pattern": "^https?://", "maxLength": 500},
-        "date": {"type": "string", "maxLength": 30}
+        "value": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "maxLength": 500
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 30
+        }
       }
     },
     "claim": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["category", "claim", "url", "date", "date_kind"],
+      "required": [
+        "category",
+        "claim",
+        "url",
+        "date",
+        "date_kind"
+      ],
       "properties": {
-        "category": {"enum": ["news", "financials", "culture", "growth", "stability", "working_conditions", "leadership", "red_flag", "other"]},
-        "claim": {"type": "string", "maxLength": 300},
-        "sentiment": {"enum": ["positive", "neutral", "negative"]},
-        "source_name": {"type": ["string", "null"], "maxLength": 80},
-        "url": {"type": "string", "pattern": "^https?://", "maxLength": 500},
-        "date": {"type": "string", "maxLength": 30},
-        "date_kind": {"enum": ["published", "accessed"]}
+        "category": {
+          "enum": [
+            "news",
+            "financials",
+            "culture",
+            "growth",
+            "stability",
+            "working_conditions",
+            "leadership",
+            "red_flag",
+            "other"
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sentiment": {
+          "enum": [
+            "positive",
+            "neutral",
+            "negative"
+          ]
+        },
+        "source_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "maxLength": 500
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "date_kind": {
+          "enum": [
+            "published",
+            "accessed"
+          ]
+        }
       }
     }
   }

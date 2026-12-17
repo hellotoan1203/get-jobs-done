@@ -118,3 +118,36 @@ webfetch_allowlist:
   - jpx.co.jp
   - e-gov.go.jp
   - mhlw.go.jp
+
+# --- /gjd:plan and /gjd:mock: interview rounds ---
+# A typical process for this market. A process stated in the JD, or reported for the company, replaces it.
+# Round types: recruiter_screen, assessment, coding, technical, system_design, case_study, take_home,
+# presentation, behavioral, hiring_manager, culture_fit, panel, executive, hr_final.
+interview_culture: Formal and careful. Domestic companies have several rounds with rising seniority, often after document screening and an aptitude test; motivation and long-term commitment weigh heavily. International tech companies follow a US-style process in English.
+interview_rounds:
+  - type: assessment
+    name: Aptitude or coding test
+    interviewer: Online test
+    focus: SPI-style aptitude test at domestic firms, or an online coding test at tech firms
+    duration_min: 60
+    optional: true
+  - type: technical
+    name: First interview
+    interviewer: Team lead or engineers
+    focus: technical depth, past projects, how you work in a team
+    duration_min: 60
+  - type: hiring_manager
+    name: Second interview
+    interviewer: Department manager
+    focus: fit with the department, career plan, motivation for the company
+    duration_min: 60
+  - type: executive
+    name: Final interview
+    interviewer: Executive or director
+    focus: motivation (why this company, why Japan), long-term commitment, character
+    duration_min: 45
+interview_tips:
+  - Prepare a clear motivation (shibo doki) covering why this company, this role, and why Japan.
+  - Be modest and polite; formal manners and punctuality matter.
+  - Show long-term commitment; frequent job changes are often asked about.
+  - At international tech companies, prepare as for a US loop (coding, system design, behavioral).

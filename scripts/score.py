@@ -126,6 +126,8 @@ def cmd_apply_grades(args) -> dict:
             continue
         q.update({"score": score, "quote": quote or None,
                   "rationale": g.get("rationale"), "borderline": bool(g.get("borderline"))})
+        if g.get("story_id"):
+            q["story_id"] = g["story_id"]
     if problems:
         raise GjdError("grades rejected:\n  - " + "\n  - ".join(problems))
     answered = [q for q in session["questions"] if (q.get("answer") or "").strip()]

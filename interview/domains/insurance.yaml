@@ -1,0 +1,39 @@
+# GJD interview pack (domain). Plain data only; reviewed packs are trusted input (tier T0).
+code: insurance
+kind: domain
+name: Insurance
+matches:
+  - insurance
+  - insurer
+  - insurtech
+  - reinsurance
+  - underwriting
+  - claims
+  - actuarial
+probes:
+  - Policy lifecycle (quote, bind, endorse, renew, cancel) and claims flow
+  - Underwriting rules, pricing and risk data
+  - Regulatory and financial reporting (IFRS 17, Solvency II in the EU)
+  - Legacy policy administration systems and data migration
+  - Fraud detection and document processing
+question_seeds:
+  - Model a policy with endorsements and renewals so history is never lost
+  - Design a claims intake flow that triages simple claims automatically
+  - How would you migrate policies from a legacy system without breaking renewals
+  - What data does IFRS 17 reporting need from operational systems
+  - Detect suspicious claims while keeping honest customers fast
+pitfalls:
+  - Overwriting policy data instead of keeping effective-dated history
+  - Ignoring regulatory reporting needs in data design
+  - Automating decisions without explainability or human review
+tips:
+  - Use effective dating and versioning language for policies
+  - Show awareness of explainability for underwriting and claims decisions
+  - Mention data quality for actuarial and finance consumers
+terms:
+  - underwriting
+  - endorsement
+  - loss ratio
+  - IFRS 17
+  - Solvency II
+  - policy administration system

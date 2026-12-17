@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Story bank (.gjd/stories.json)",
+  "description": "The user's real STAR+R stories for behavioral questions. Facts come from the resume (evidence_refs) or from the user; scripts/stories.py check enforces it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "updated_at", "stories"],
+  "properties": {
+    "version": {"type": "integer", "enum": [1]},
+    "updated_at": {"type": "string"},
+    "stories": {"type": "array", "maxItems": 30, "items": {"$ref": "#/$defs/story"}}
+  },
+  "$defs": {
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "competencies", "skills", "situation", "task", "action", "result", "reflection", "evidence_refs", "confirmed_by_user", "source"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^ST[0-9]{1,2}$"},
+        "title": {"type": "string", "maxLength": 100},
+        "competencies": {
+          "type": "array", "minItems": 1, "maxItems": 5,
+          "items": {"enum": ["leadership", "ownership", "conflict", "failure", "influence", "delivery", "ambiguity", "customer", "teamwork", "learning", "innovation", "prioritization", "communication", "pressure"]}
+        },
+        "skills": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 60}},
+        "situation": {"type": "string", "maxLength": 600},
+        "task": {"type": "string", "maxLength": 600},
+        "action": {"type": "string", "maxLength": 1200, "description": "What the user did personally (I, not we)"},
+        "result": {"type": "string", "maxLength": 600, "description": "Outcome, with numbers where the user has them"},
+        "reflection": {"type": "string", "maxLength": 600, "description": "What the user learned or would do differently (the R in STAR+R)"},
+        "evidence_refs": {"type": "array", "maxItems": 5, "items": {"type": "string", "maxLength": 300}, "description": "Verbatim quotes from .gjd/resume.md"},
+        "confirmed_by_user": {"type": "boolean", "description": "The user confirmed every fact and number in the story"},
+        "source": {"enum": ["resume", "user", "debrief"]},
+        "pitch": {"type": ["string", "null"], "maxLength": 400, "description": "A 30-second spoken version"},
+        "best_score": {"type": ["integer", "null"], "minimum": 0, "maximum": 4},
+        "used": {
+          "type": "array", "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["session_id", "q_id", "score"],
+            "properties": {
+              "session_id": {"type": "string"},
+              "q_id": {"type": "string", "maxLength": 20},
+              "score": {"type": ["integer", "null"], "minimum": 0, "maximum": 4},
+              "kind": {"enum": ["mock", "real"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

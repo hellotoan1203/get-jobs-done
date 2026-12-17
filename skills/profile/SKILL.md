@@ -71,4 +71,4 @@ setup check in `/gjd:profile`. Never compute scores or anchors yourself instead.
    - `.gjd/profile.json` ← matching `${CLAUDE_PLUGIN_ROOT}/schemas/profile.schema.json`: `version: 1`, `headline`, `years_experience`, `level`, `roles`, `domains`, `skills`, `achievements`, `markets`, `salary {currency, period, basis, min, target}`, `language {resume, reply}`, `resume_file: ".gjd/resume.md"`, `updated_at` (today, `YYYY-MM-DD`).
    - **Never store** name, phone, email, address, date of birth or any ID number. The schema refuses extra fields and a hook rejects contact details. If the hook reports a schema error, fix the file and write it again.
 
-8. **Next step.** Tell the user they can paste a job description with `/gjd:analyze`.
+8. **Next step.** Tell the user they can paste a job description with `/gjd:analyze`, and build their story bank for behavioral questions with `/gjd:stories`.

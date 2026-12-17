@@ -1,0 +1,40 @@
+# GJD interview pack (domain). Plain data only; reviewed packs are trusted input (tier T0).
+code: ecommerce-retail
+kind: domain
+name: E-commerce, marketplaces and retail
+matches:
+  - e-commerce
+  - ecommerce
+  - marketplace
+  - retail
+  - online shopping
+  - consumer
+  - fmcg
+  - omnichannel
+probes:
+  - Peak traffic (flash sales, holiday peaks) and scaling
+  - Inventory consistency, overselling and order state machines
+  - Search, recommendations and personalisation
+  - Checkout, payments, promotions and fraud
+  - Conversion metrics and experimentation
+question_seeds:
+  - Design checkout so a flash sale does not oversell limited stock
+  - Search results are slow during a sale; how do you investigate and fix it
+  - Model orders, returns and refunds across several sellers
+  - How would you measure whether a new recommendation widget helps
+  - Design a promotion engine that handles stacked vouchers safely
+pitfalls:
+  - No plan for peak load or graceful degradation
+  - Inventory updates without concurrency control
+  - Talking about features without conversion or revenue impact
+tips:
+  - Quote peak numbers you have handled (orders per minute, concurrent users)
+  - Explain degradation strategies (queueing, feature flags, caching)
+  - Tie technical work to conversion, basket size or retention
+terms:
+  - overselling
+  - order state machine
+  - conversion rate
+  - GMV
+  - cart abandonment
+  - A/B test

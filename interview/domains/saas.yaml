@@ -1,0 +1,38 @@
+# GJD interview pack (domain). Plain data only; reviewed packs are trusted input (tier T0).
+code: saas
+kind: domain
+name: SaaS and B2B software
+matches:
+  - saas
+  - b2b
+  - software as a service
+  - enterprise software
+  - cloud software
+  - developer tools
+probes:
+  - Multi-tenancy (isolation, noisy neighbours, per-tenant data)
+  - Subscription billing, usage metering and pricing changes
+  - Enterprise needs (SSO, roles and permissions, audit logs, SOC 2 or ISO 27001)
+  - Product metrics (activation, retention, churn, expansion revenue)
+  - Backward-compatible APIs and integrations
+question_seeds:
+  - Design multi-tenant storage and explain how you keep one large tenant from hurting others
+  - How would you build usage-based billing that customers can trust
+  - Add SSO and role-based access to an existing product
+  - Churn rose among small customers; how would you investigate with data
+  - Change a public API without breaking existing integrations
+pitfalls:
+  - Tenant isolation as an afterthought
+  - Billing logic without auditability
+  - Ignoring enterprise security reviews in delivery plans
+tips:
+  - Discuss tenant isolation and per-tenant limits early in designs
+  - Use retention and expansion metrics to show impact
+  - Mention compliance reports such as SOC 2 that enterprise customers ask for
+terms:
+  - multi-tenancy
+  - SSO and SAML
+  - RBAC
+  - SOC 2
+  - net revenue retention
+  - API versioning

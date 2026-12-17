@@ -4,53 +4,263 @@
   "description": "Fixed fields with length limits: the only form in which JD content reaches the main agent's planning steps.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["job_id", "title", "company", "seniority", "location", "remote", "domain", "must_have", "nice_to_have", "salary", "language", "injection_flags"],
+  "required": [
+    "job_id",
+    "title",
+    "company",
+    "seniority",
+    "location",
+    "remote",
+    "domain",
+    "must_have",
+    "nice_to_have",
+    "salary",
+    "language",
+    "injection_flags"
+  ],
   "properties": {
-    "job_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"},
-    "title": {"type": "string", "maxLength": 120},
-    "company": {"type": ["string", "null"], "maxLength": 120},
-    "seniority": {"enum": ["intern", "junior", "mid", "senior", "lead", "principal", "manager", "director", "executive", "unknown"]},
-    "location": {"type": ["string", "null"], "maxLength": 120},
-    "remote": {"enum": ["onsite", "hybrid", "remote", "unknown"]},
-    "domain": {"type": ["string", "null"], "maxLength": 60},
-    "role_family": {"type": ["string", "null"], "maxLength": 60},
-    "years_required": {"type": ["number", "null"], "minimum": 0, "maximum": 40},
-    "must_have": {"type": "array", "maxItems": 25, "items": {"$ref": "#/$defs/requirement"}},
-    "nice_to_have": {"type": "array", "maxItems": 25, "items": {"$ref": "#/$defs/requirement"}},
-    "salary": {
-      "type": ["object", "null"],
-      "additionalProperties": false,
-      "required": ["min", "max", "currency", "period"],
-      "properties": {
-        "min": {"type": ["number", "null"], "minimum": 0},
-        "max": {"type": ["number", "null"], "minimum": 0},
-        "currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
-        "period": {"enum": ["month", "year", "hour", null]},
-        "basis": {"enum": ["gross", "net", "total_package", "unknown", null]}
+    "job_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "company": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
+    "seniority": {
+      "enum": [
+        "intern",
+        "junior",
+        "mid",
+        "senior",
+        "lead",
+        "principal",
+        "manager",
+        "director",
+        "executive",
+        "unknown"
+      ]
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
+    "remote": {
+      "enum": [
+        "onsite",
+        "hybrid",
+        "remote",
+        "unknown"
+      ]
+    },
+    "domain": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 60
+    },
+    "role_family": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 60
+    },
+    "years_required": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 40
+    },
+    "must_have": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "$ref": "#/$defs/requirement"
       }
     },
-    "language": {"type": "string", "pattern": "^[a-z]{2}$"},
-    "injection_flags": {"type": "array", "maxItems": 30, "items": {"type": "string", "maxLength": 200}},
+    "nice_to_have": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "$ref": "#/$defs/requirement"
+      }
+    },
+    "salary": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max",
+        "currency",
+        "period"
+      ],
+      "properties": {
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        },
+        "period": {
+          "enum": [
+            "month",
+            "year",
+            "hour",
+            null
+          ]
+        },
+        "basis": {
+          "enum": [
+            "gross",
+            "net",
+            "total_package",
+            "unknown",
+            null
+          ]
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "injection_flags": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "properties": {
-        "type": {"enum": ["paste", "file", "url", "scan"]},
-        "ref": {"type": ["string", "null"], "maxLength": 500}
+        "type": {
+          "enum": [
+            "paste",
+            "file",
+            "url",
+            "scan"
+          ]
+        },
+        "ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
       }
     },
-    "extracted_at": {"type": "string"}
+    "extracted_at": {
+      "type": "string"
+    },
+    "interview_process": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "recruiter_screen",
+              "assessment",
+              "coding",
+              "technical",
+              "system_design",
+              "case_study",
+              "take_home",
+              "presentation",
+              "behavioral",
+              "hiring_manager",
+              "culture_fit",
+              "panel",
+              "executive",
+              "hr_final"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 60
+          }
+        }
+      },
+      "description": "Only when the JD itself describes its hiring steps; otherwise null"
+    }
   },
   "$defs": {
     "requirement": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "text"],
+      "required": [
+        "id",
+        "text"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[MN][0-9]{1,2}$"},
-        "text": {"type": "string", "maxLength": 200},
-        "category": {"enum": ["hard", "soft", "domain", "credential", "language", "other"]}
+        "id": {
+          "type": "string",
+          "pattern": "^[MN][0-9]{1,2}$"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "category": {
+          "enum": [
+            "hard",
+            "soft",
+            "domain",
+            "credential",
+            "language",
+            "other"
+          ]
+        }
       }
     }
   }

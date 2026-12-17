@@ -1,0 +1,58 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+code: hr
+kind: role
+name: HR / People / Talent Acquisition
+matches:
+  - hr
+  - human resources
+  - people partner
+  - hr business partner
+  - hrbp
+  - talent acquisition
+  - recruiter
+  - recruitment
+  - people operations
+  - compensation and benefits
+  - c&b
+  - learning and development
+  - employee relations
+  - nhân sự
+  - tuyển dụng
+rounds_emphasis:
+  - recruiter_screen
+  - hiring_manager
+  - case_study
+  - behavioral
+  - executive
+probes:
+  - Employment law and policy knowledge for the country (contracts, termination, leave, insurance)
+  - Handling sensitive cases (performance, grievances, investigations, terminations) with fairness and confidentiality
+  - Recruitment results (time to hire, quality of hire, offer acceptance) and sourcing methods
+  - Compensation and benefits, payroll accuracy and pay structures
+  - Partnering with managers and influencing leaders on people decisions
+  - HR data and tools (HRIS, ATS, people analytics)
+question_seeds:
+  - A manager wants to dismiss an underperformer tomorrow; walk me through what you do
+  - An employee reports harassment by a senior leader; how do you handle it
+  - How would you cut time to hire for engineers from 60 to 35 days
+  - Design a salary review for 300 staff with a fixed budget
+  - Attrition in one team doubled this year; how do you find out why and what do you do
+  - Tell me about a time you pushed back on a leader's people decision
+pitfalls:
+  - Taking the manager's side without hearing the employee or checking the law
+  - Breaking confidentiality while telling a case story
+  - No numbers for recruitment or retention results
+  - Process talk without business impact
+  - Policies quoted from another country's law
+tips:
+  - Show the steps (facts, policy, law, options, documented decision) in every case question
+  - Keep anonymised case stories ready for conflict, investigation and a difficult termination
+  - Quote HR metrics you owned (time to hire, attrition, engagement score, cost per hire)
+  - Know the basics of the local labour law and say when you would involve legal counsel
+terms:
+  - HRIS
+  - time to hire
+  - quality of hire
+  - performance improvement plan
+  - employer branding
+  - total rewards

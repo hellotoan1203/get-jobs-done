@@ -115,3 +115,45 @@ webfetch_allowlist:
   - cnbc.com
   - businessinsider.com
   - layoffs.fyi
+
+# --- /gjd:plan and /gjd:mock: interview rounds ---
+# A typical process for this market. A process stated in the JD, or reported for the company, replaces it.
+# Round types: recruiter_screen, assessment, coding, technical, system_design, case_study, take_home,
+# presentation, behavioral, hiring_manager, culture_fit, panel, executive, hr_final.
+interview_culture: Structured and fast. Most tech companies run a recruiter screen, one technical screen, then a loop of four or five interviews in one day (onsite or video). Behavioral questions follow STAR, and interviewers write independent feedback that a hiring committee or the hiring manager reviews.
+interview_rounds:
+  - type: recruiter_screen
+    name: Recruiter screen
+    interviewer: Recruiter
+    focus: background, motivation, visa, salary expectations, timeline
+    duration_min: 30
+  - type: coding
+    name: Technical phone screen
+    interviewer: Engineer on the team
+    focus: one or two coding problems, talking through the approach
+    duration_min: 60
+  - type: system_design
+    name: System design
+    interviewer: Senior or staff engineer
+    focus: design a system at scale; requirements, trade-offs, bottlenecks
+    duration_min: 60
+  - type: coding
+    name: Coding (loop)
+    interviewer: Engineer
+    focus: data structures and algorithms or practical coding
+    duration_min: 60
+  - type: behavioral
+    name: Behavioral
+    interviewer: Manager or cross-team interviewer
+    focus: ownership, conflict, failure, impact; STAR with numbers
+    duration_min: 45
+  - type: hiring_manager
+    name: Hiring manager
+    interviewer: Hiring manager
+    focus: team fit, scope, past impact, career goals
+    duration_min: 45
+interview_tips:
+  - Prepare a 60-second pitch covering who you are, your biggest result and why this role.
+  - Quantify results; US interviewers expect numbers and your own part, not the team's.
+  - Think aloud in coding and design rounds; silence reads as being stuck.
+  - Ask about team, scope and how performance is measured; asking nothing reads as low interest.

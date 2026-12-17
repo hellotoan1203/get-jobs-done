@@ -1,0 +1,41 @@
+# GJD interview pack (domain). Plain data only; reviewed packs are trusted input (tier T0).
+code: logistics
+kind: domain
+name: Logistics, delivery and supply chain
+matches:
+  - logistics
+  - supply chain
+  - delivery
+  - shipping
+  - freight
+  - warehouse
+  - transportation
+  - last mile
+  - ride-hailing
+probes:
+  - Real-time tracking, events from devices and drivers, offline handling
+  - Routing, dispatch and ETA prediction
+  - Warehouse and transport systems (WMS, TMS) and partner integrations (EDI, APIs)
+  - Exceptions (failed delivery, delays, damaged goods) and operations tooling
+  - Cost per delivery and utilisation metrics
+question_seeds:
+  - Design a tracking system for 50,000 drivers sending location every few seconds
+  - How would you predict delivery ETAs and measure if they are good
+  - Integrate several carriers with different APIs and file formats
+  - A batch of parcels shows delivered but customers did not receive them; how do you investigate
+  - Design dispatch that assigns orders to drivers fairly and efficiently
+pitfalls:
+  - Assuming devices are always online
+  - Ignoring operations staff as users of the system
+  - No measurement of ETA accuracy or exception rates
+tips:
+  - Talk about event streams, idempotent updates and late events
+  - Show empathy for drivers and operations teams in design choices
+  - Use cost per delivery and on-time rate as outcome metrics
+terms:
+  - ETA
+  - WMS and TMS
+  - EDI
+  - geofencing
+  - on-time delivery rate
+  - first-mile and last-mile

@@ -1,0 +1,50 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+code: product-manager
+kind: role
+name: Product Manager / Product Owner
+matches:
+  - product manager
+  - product owner
+  - product management
+  - technical product manager
+  - group product manager
+  - head of product
+rounds_emphasis:
+  - recruiter_screen
+  - hiring_manager
+  - case_study
+  - presentation
+  - behavioral
+  - executive
+probes:
+  - Product sense (users, problems, prioritisation)
+  - Metrics, experiments and decisions from data
+  - Execution, roadmaps and working with engineering and design
+  - Stakeholder management and saying no
+  - Strategy, market and business model understanding
+  - Technical understanding enough to judge trade-offs
+question_seeds:
+  - Pick a product you use and explain how you would improve it for one user group
+  - Usage of a key feature dropped 15 percent last week; how do you investigate
+  - How do you prioritise a roadmap when sales, support and engineering all want different things
+  - Define success metrics for a new onboarding flow
+  - Tell me about a product decision that failed and what you learned
+  - Walk through a launch you led from discovery to results
+pitfalls:
+  - Solutions before understanding the user and the problem
+  - Vanity metrics with no link to business outcomes
+  - Prioritisation without a framework or explicit trade-offs
+  - Taking credit for team outcomes without your decisions
+  - Ignoring constraints from engineering, legal or operations
+tips:
+  - Structure answers (users, problems, options, prioritisation, metrics)
+  - State a north-star metric and guardrail metrics
+  - Show how you said no and kept stakeholders on side
+  - Bring launch stories with before and after numbers
+terms:
+  - north star metric
+  - RICE
+  - jobs to be done
+  - product-market fit
+  - guardrail metric
+  - discovery versus delivery

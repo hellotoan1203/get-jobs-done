@@ -1,0 +1,51 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+code: account-manager
+kind: role
+name: Account Manager / Customer Success / Client Service
+matches:
+  - account manager
+  - key account manager
+  - key account
+  - customer success
+  - client service
+  - client services
+  - account director
+  - relationship manager
+  - client partner
+  - chăm sóc khách hàng
+rounds_emphasis:
+  - recruiter_screen
+  - hiring_manager
+  - case_study
+  - presentation
+  - behavioral
+probes:
+  - Retention and growth of accounts (renewal rate, upsell, net revenue retention)
+  - Managing difficult clients and escalations
+  - Account planning and stakeholder mapping on the client side
+  - Coordinating internal teams (delivery, product, creative) to meet client needs
+  - Commercial sense (scope, pricing, change requests)
+  - Communication in writing and in meetings
+question_seeds:
+  - A key client threatens to leave after a failed delivery; walk me through the next two weeks
+  - Present an account plan to grow a client by 20 percent next year
+  - The client keeps adding scope without paying; how do you handle it
+  - How do you find upsell opportunities without damaging trust
+  - Tell me about a time you turned around an unhappy client
+pitfalls:
+  - Saying yes to every client request without commercial judgement
+  - Blaming internal teams in front of the interviewer
+  - No numbers on retention, growth or satisfaction
+  - Relationship talk without a plan
+tips:
+  - Quote the size of your book (number of accounts, revenue) and its retention
+  - Prepare one turnaround story and one growth story
+  - Show how you say no or renegotiate scope while keeping the relationship
+  - In case rounds, structure the answer (situation, stakeholders, plan, risks, success metrics)
+terms:
+  - net revenue retention
+  - churn
+  - QBR
+  - account plan
+  - scope creep
+  - NPS

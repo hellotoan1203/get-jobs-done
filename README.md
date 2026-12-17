@@ -14,7 +14,10 @@ Analyze the JD  →  Prep plan  →  Mock interviews  →  Your salary number
 - **Honest fit check.** Paste a job description. GJD checks every requirement against your resume and shows the line that proves it, so you see what you have and what is missing.
 - **Company and salary research.** Recent news, culture, red flags and market pay for the role, each with its source.
 - **A prep plan built from your gaps.** 1-month, 3-month and long-term tracks, with concrete tasks for both hard and soft skills.
-- **Mock interviews that score you.** A realistic interviewer for the role and the company asks one question at a time and digs into your answers. Afterwards you get a 0–4 score per skill, quoting what you said.
+- **Mock interviews that score you.** A realistic interviewer for the role and the company asks one question at a time and digs into your answers. Afterwards you get a 0–4 score per skill, quoting what you said, plus tips for your role and industry.
+- **Rehearse every round.** GJD maps the hiring process (from the JD, from candidate reports, or the market's usual steps) and lets you practise each round, or the whole loop, with the right interviewer.
+- **Not only for engineers.** Interview know-how for software, data, architecture, DevOps, product, HR, sales, account management and accounting roles, and for banking, insurance, e-commerce, logistics, healthcare and SaaS. Other roles get general interview practice.
+- **Your story bank.** Real STAR stories for behavioral questions, built from your resume and your own words, never invented.
 - **A salary number you can defend.** Each mock moves your negotiation anchor, but it never drops below your walk-away number. Practice more and the number goes back up.
 - **Built for your market.** Salary sources, package structure and negotiation style for each country. Packs for the US, UK, euro-area Europe, Japan, Singapore, the UAE and Vietnam; other countries work with a generic pack, and new packs are welcome.
 - **Private and safe.** Your data stays on your machine. GJD never applies to jobs or sends anything for you. Hidden instructions inside job posts are detected and ignored.
@@ -60,13 +63,19 @@ You get a fit score, the company snapshot, market pay, and one of three recommen
 /gjd:plan <job-id>
 ```
 
-**5. Practice.** Do 2–3 sessions a week. Type `stop` at any time.
+**5. Build your stories** for behavioral questions:
 ```
-/gjd:mock <plan-id>
-/gjd:mock <plan-id> --focus soft --n 5
+/gjd:stories
 ```
 
-**6. After a real interview**, tell GJD what you were asked:
+**6. Practice.** Do 2–3 sessions a week. Type `stop` at any time.
+```
+/gjd:mock <plan-id>
+/gjd:mock <plan-id> --round R2       # rehearse one interview round
+/gjd:mock <plan-id> --round loop     # the whole process
+```
+
+**7. After a real interview**, tell GJD what you were asked:
 ```
 /gjd:debrief <job-id>
 ```

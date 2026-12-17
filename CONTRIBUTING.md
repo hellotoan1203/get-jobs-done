@@ -1,13 +1,13 @@
 # Contributing to Get Job Done
 
-Thanks for helping. The most useful contribution is a **market pack** for a country you know well.
+Thanks for helping. The most useful contributions are a **market pack** for a country you know well, and an **interview pack** for a role or industry you know well.
 
 ## Add a market pack
 
 A market pack tells GJD how jobs and pay work in one country: where to find salary data and job posts, how offers are structured, and how people negotiate. It is a plain YAML file in [`markets/`](markets/).
 
 1. Copy [`markets/vn.yaml`](markets/vn.yaml) or [`markets/uae.yaml`](markets/uae.yaml) to `markets/<code>.yaml`. Use a short lower-case code (`sg`, `de`, `sa`).
-2. Fill in every section:
+2. Fill in what you know. Only `code`, `name`, `countries` and `defaults.currency` are required; for any section you leave out, GJD uses the generic pack:
 
    | Key | What to put |
    |---|---|
@@ -21,12 +21,23 @@ A market pack tells GJD how jobs and pay work in one country: where to find sala
    | `offer_expected_components` | Component ids an offer normally includes |
    | `negotiation` | How negotiation usually goes, and practical tips |
    | `webfetch_allowlist` | Bare domains GJD's researchers may fetch: salary sites, job boards, major local news, regulators |
+   | `interview_culture`, `interview_rounds`, `interview_tips` | How interviews usually go there, the usual rounds (type, name, interviewer, focus, minutes) and tips |
 
 3. Check it:
    ```
    python scripts/validate_pack.py markets/<code>.yaml
    ```
+   It fails a pack only for what would break GJD (wrong code, bad country or currency codes, a country already in another pack) or for text that reads like instructions to an AI. Everything else is a warning you may leave.
 4. Open a pull request. Say where your information comes from, and whether you live or work in that market.
+
+## Add an interview pack
+
+Interview packs tell the mock interviewer and the plan what interviewers in one role or industry probe. They are YAML files in [`interview/roles/`](interview/roles/) and [`interview/domains/`](interview/domains/).
+
+1. Copy a pack of the same kind, for example [`interview/roles/data-engineer.yaml`](interview/roles/data-engineer.yaml), to `interview/<roles|domains>/<code>.yaml`.
+2. Fill in `code` (the file name), `kind` (`role` or `domain`), `name`, `matches` (lower-case keywords found in job titles, role families or industries), `probes`, `question_seeds`, `pitfalls`, `tips`, and optionally `terms` and, for roles, `rounds_emphasis`.
+3. Interview rounds per country live in the market packs (`interview_culture`, `interview_rounds`, `interview_tips`).
+4. Run `python scripts/validate_pack.py` and open a pull request.
 
 ### Rules for packs
 

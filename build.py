@@ -11,7 +11,7 @@ Targets:
 
 The Claude Code plugin itself is the repository root and needs no build.
 Sources: adapters/chat/instructions.md, skills/*/SKILL.md, agents/*.md,
-schemas/*.schema.json, markets/*.yaml, scripts/*.py.
+schemas/*.schema.json, markets/*.yaml, interview/*/*.yaml, scripts/*.py.
 """
 from __future__ import annotations
 
@@ -25,10 +25,11 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CHAT_COMMANDS = ["profile", "analyze", "plan", "mock", "debrief", "tailor", "offer"]
+CHAT_COMMANDS = ["profile", "analyze", "plan", "mock", "debrief", "stories", "tailor", "offer"]
 CHAT_ROLES = ["resume-parser", "jd-extractor", "fit-assessor", "company-researcher", "salary-researcher",
               "plan-builder", "mock-grader", "cv-tailor", "offer-extractor"]
-SCRIPTS = ["score.py", "research.py", "scan_injection.py", "validate_schema.py", "tailor.py", "offer.py", "plans.py"]
+SCRIPTS = ["score.py", "research.py", "scan_injection.py", "validate_schema.py", "tailor.py", "offer.py", "plans.py",
+           "interview.py", "stories.py"]
 
 # Published limits at the time of writing; --check fails the build when a target exceeds them.
 LIMITS = {
@@ -63,7 +64,7 @@ These are the Claude Code plugin's command instructions, shared unchanged so eve
 | `/gjd:<command>` | `/<command>` |
 | "Run the `gjd:<role>` subagent" | Do that role yourself now, following gjd-roles.md, and keep its output to the schema |
 | `.gjd/<path>` files | The matching part of gjd-state.json (`profile`, `resume`, `jobs.<job-id>.<file>`, `plans.<plan-id>`, `sessions.<plan-id>.<session-id>`, `offers.<offer-id>`) |
-| `${CLAUDE_PLUGIN_ROOT}/scripts/<x>.py`, `markets/<x>.yaml`, `schemas/<x>` | The attached knowledge file of that name |
+| `${CLAUDE_PLUGIN_ROOT}/scripts/<x>.py`, `markets/<x>.yaml`, `interview/roles/<x>.yaml`, `interview/domains/<x>.yaml`, `schemas/<x>` | The file of that name (in the code folder, or its section in gjd-markets.md / gjd-interview.md) |
 | "A hook validates / scans …" | Do it yourself: `validate_schema.py` for files, `scan_injection.py` for third-party text |
 | Shell copy commands, `${CLAUDE_PLUGIN_DATA}`, the setup check | Not needed here |
 | `/gjd:scan`, `/gjd:analyze <number from a scan>` | Not available; ask the user to paste the JD |
@@ -127,6 +128,28 @@ def markets_doc(packs: list[Path]) -> str:
         f"\n## {p.name}\n```yaml\n{p.read_text(encoding='utf-8').strip()}\n```\n" for p in packs)
 
 
+def interview_doc() -> str:
+    parts = ["# GJD interview packs\n\nRole packs (interview/roles) and domain packs (interview/domains): what interviewers probe, "
+             "typical questions, pitfalls and tips. Pick the role pack whose `matches` best fit the JD's role_family and title, "
+             "and the domain pack whose `matches` fit the JD's domain. Market interview rounds are in the market packs "
+             "(`interview_rounds`).\n"]
+    for p in sorted((ROOT / "interview").glob("*/*.yaml")):
+        parts.append(f"\n## {p.parent.name}/{p.name} (file {p.parent.name[:-1]}-{p.name})\n```yaml\n{p.read_text(encoding='utf-8').strip()}\n```\n")
+    return "".join(parts)
+
+
+def code_files() -> list[tuple[Path, str]]:
+    """Everything the scripts need, flat: scripts, market packs, interview packs."""
+    files = [(ROOT / "scripts" / n, n) for n in SCRIPTS]
+    files += [(p, p.name) for p in sorted((ROOT / "markets").glob("*.yaml"))]
+    files += [(p, f"{p.parent.name[:-1]}-{p.name}") for p in sorted((ROOT / "interview").glob("*/*.yaml"))]  # role-x.yaml
+    names = [n for _, n in files]
+    dupes = sorted({n for n in names if names.count(n) > 1})
+    if dupes:
+        raise SystemExit(f"file names collide in the flat code folder: {dupes}")
+    return files
+
+
 def scripts_doc() -> str:
     return "# GJD scripts (reference)\n\nIf code execution is available, save a script under its name and run it; otherwise follow the formulas in the instructions.\n" + "".join(
         f"\n## {name}\n```python\n{(ROOT / 'scripts' / name).read_text(encoding='utf-8').strip()}\n```\n" for name in SCRIPTS)
@@ -144,16 +167,18 @@ def build(out: Path) -> dict:
     pack_names = [p.name for p in packs]
     report = {}
 
-    # ChatGPT: instructions + flat knowledge files (scripts run in Code Interpreter).
+    # ChatGPT: a few Markdown files to read, and the code (scripts + packs) in one zip for Code Interpreter.
     k = out / "chatgpt" / "knowledge"
     write(out / "chatgpt" / "instructions.md", render_instructions("chatgpt", pack_names))
     write(k / "gjd-commands.md", commands_doc())
     write(k / "gjd-roles.md", roles_doc())
     write(k / "gjd-schemas.json", schemas_bundle())
-    for p in packs:
-        shutil.copy(p, k / p.name)
-    for name in SCRIPTS:
-        shutil.copy(ROOT / "scripts" / name, k / name)
+    write(k / "gjd-markets.md", markets_doc(packs))
+    write(k / "gjd-interview.md", interview_doc())
+    with zipfile.ZipFile(k / "gjd-code.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for src, name in code_files():
+            z.write(src, name)
+        z.writestr("gjd-schemas.json", schemas_bundle())
     report["chatgpt"] = k
 
     # Gemini: fewer files, so packs and scripts are bundled into Markdown.
@@ -163,6 +188,7 @@ def build(out: Path) -> dict:
     write(k / "gjd-roles.md", roles_doc())
     write(k / "gjd-schemas.json", schemas_bundle())
     write(k / "gjd-markets.md", markets_doc(packs))
+    write(k / "gjd-interview.md", interview_doc())
     write(k / "gjd-scripts.md", scripts_doc())
     report["gemini"] = k
 
@@ -172,15 +198,14 @@ def build(out: Path) -> dict:
     write(skill / "SKILL.md", "---\nname: gjd\ndescription: Get Job Done - analyze job descriptions against "
           "the user's resume, build prep plans, run graded mock interviews, compare offers and compute a "
           "salary anchor. Use when the user asks for job-search, interview or salary-negotiation help, or "
-          "types /profile, /analyze, /plan, /mock, /debrief, /tailor or /offer.\n---\n\n"
+          "types /profile, /analyze, /plan, /mock, /debrief, /stories, /tailor or /offer.\n---\n\n"
           "All files named below are in this skill's folder.\n\n" + body)
     write(skill / "gjd-commands.md", commands_doc())
     write(skill / "gjd-roles.md", roles_doc())
     write(skill / "gjd-schemas.json", schemas_bundle())
-    for p in packs:
-        shutil.copy(p, skill / p.name)
-    for name in SCRIPTS:
-        shutil.copy(ROOT / "scripts" / name, skill / name)
+    write(skill / "gjd-interview.md", interview_doc())
+    for src, name in code_files():
+        shutil.copy(src, skill / name)
     with zipfile.ZipFile(out / "claude-ai" / "gjd.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(skill.rglob("*")):
             z.write(f, f.relative_to(skill.parent).as_posix())
@@ -206,12 +231,14 @@ def check(out: Path, report: dict) -> list[str]:
         for name in re.findall(r"\*\*([\w.-]+\.(?:md|json))\*\*", text):
             if name != "gjd-state.json" and not (report[platform] / name).exists():
                 problems.append(f"{platform}: instructions mention {name}, which is not in the build")
-    for platform in ("chatgpt", "claude-ai"):  # scripts must run from a flat folder
-        folder = report[platform]
+    tmp = Path(tempfile.mkdtemp(prefix="gjd-code-"))
+    with zipfile.ZipFile(report["chatgpt"] / "gjd-code.zip") as z:
+        z.extractall(tmp)
+    for platform, folder in (("chatgpt", tmp), ("claude-ai", report["claude-ai"])):  # scripts must run from a flat folder
         sys.path.insert(0, str(folder))
         try:
             import importlib
-            for mod in ("validate_schema", "research"):
+            for mod in ("validate_schema", "research", "interview"):
                 sys.modules.pop(mod, None)
             vs = importlib.import_module("validate_schema")
             if "properties" not in vs.load_schema("profile"):
@@ -219,10 +246,16 @@ def check(out: Path, report: dict) -> list[str]:
             rs = importlib.import_module("research")
             if "bayt.com" not in rs.allowlist(["uae"]):
                 problems.append(f"{platform}: research cannot read the market packs in a flat folder")
+            iv = importlib.import_module("interview")
+            picked = iv.cmd_pick(argparse.Namespace(role_family="data", title="Data Engineer", domain="banking", industry=None))
+            if picked["role"]["code"] != "data-engineer" or picked["domain"]["code"] != "banking-payments" \
+                    or not iv.market_rounds("jp") or iv.best_pack("role", "chef")["code"] != "generic":
+                problems.append(f"{platform}: interview.py cannot read the interview or market packs in a flat folder")
         finally:
             sys.path.remove(str(folder))
-            for mod in ("validate_schema", "research"):
+            for mod in ("validate_schema", "research", "interview"):
                 sys.modules.pop(mod, None)
+    shutil.rmtree(tmp, ignore_errors=True)
     return problems
 
 

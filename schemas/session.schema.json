@@ -3,25 +3,98 @@
   "title": "Mock or real interview session (.gjd/sessions/<plan-id>/<session-id>.json)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "session_id", "plan_id", "job_id", "kind", "status", "started_at", "language", "questions"],
+  "required": [
+    "version",
+    "session_id",
+    "plan_id",
+    "job_id",
+    "kind",
+    "status",
+    "started_at",
+    "language",
+    "questions"
+  ],
   "properties": {
-    "version": {"type": "integer", "enum": [1]},
-    "session_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,40}$"},
-    "plan_id": {"type": "string"},
-    "job_id": {"type": "string"},
-    "kind": {"enum": ["mock", "real"]},
-    "status": {"enum": ["in_progress", "graded"]},
-    "started_at": {"type": "string"},
-    "language": {"type": "string", "pattern": "^[a-z]{2}$"},
-    "persona": {"type": ["string", "null"], "maxLength": 300},
-    "round": {"type": ["string", "null"], "maxLength": 120, "description": "Real interviews: round name"},
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,40}$"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "mock",
+        "real"
+      ]
+    },
+    "status": {
+      "enum": [
+        "in_progress",
+        "graded"
+      ]
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "persona": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "round": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120,
+      "description": "Real interviews: round name"
+    },
     "options": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "horizon": {"enum": ["1m", "3m", "open"]},
-        "focus": {"type": ["string", "null"], "maxLength": 20},
-        "n": {"type": "integer", "minimum": 1, "maximum": 30}
+        "horizon": {
+          "enum": [
+            "1m",
+            "3m",
+            "open"
+          ]
+        },
+        "focus": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "round": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 20
+        }
       }
     },
     "questions": {
@@ -29,47 +102,160 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["q_id", "item_id", "question", "answer"],
+        "required": [
+          "q_id",
+          "item_id",
+          "question",
+          "answer"
+        ],
         "properties": {
-          "q_id": {"type": "string", "maxLength": 20},
-          "item_id": {"type": ["string", "null"], "maxLength": 10},
-          "question": {"type": "string", "maxLength": 1000},
-          "answer": {"type": ["string", "null"], "maxLength": 12000},
+          "q_id": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "item_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 10
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 12000
+          },
           "follow_ups": {
             "type": "array",
             "maxItems": 3,
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["question", "answer"],
+              "required": [
+                "question",
+                "answer"
+              ],
               "properties": {
-                "question": {"type": "string", "maxLength": 1000},
-                "answer": {"type": ["string", "null"], "maxLength": 12000}
+                "question": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "answer": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 12000
+                }
               }
             }
           },
-          "score": {"type": ["integer", "null"], "minimum": 0, "maximum": 4},
-          "quote": {"type": ["string", "null"], "maxLength": 500},
-          "rationale": {"type": ["string", "null"], "maxLength": 800},
-          "borderline": {"type": "boolean"}
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 4
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 500
+          },
+          "rationale": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 800
+          },
+          "borderline": {
+            "type": "boolean"
+          },
+          "story_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^ST[0-9]{1,2}$"
+          },
+          "round_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^R[0-9]{1,2}$"
+          }
         }
       }
     },
     "anchor": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
       "properties": {
-        "anchor": {"type": "number"},
-        "ceiling": {"type": "number"},
-        "floor": {"type": "number"},
-        "currency": {"type": ["string", "null"]},
-        "period": {"type": ["string", "null"]},
-        "basis": {"type": ["string", "null"]},
-        "deduction_pct": {"type": "number"},
-        "hit_floor": {"type": "boolean"},
-        "confidence": {"type": "string"},
-        "previous_anchor": {"type": ["number", "null"]}
+        "anchor": {
+          "type": "number"
+        },
+        "ceiling": {
+          "type": "number"
+        },
+        "floor": {
+          "type": "number"
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deduction_pct": {
+          "type": "number"
+        },
+        "hit_floor": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "previous_anchor": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
       }
+    },
+    "round_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(R[0-9]{1,2}|loop)$",
+      "description": "Mock: the plan round simulated, or loop for the full process"
     }
   }
 }

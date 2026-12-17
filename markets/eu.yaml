@@ -145,3 +145,40 @@ webfetch_allowlist:
   - ft.com
   - sifted.eu
   - northdata.com
+
+# --- /gjd:plan and /gjd:mock: interview rounds ---
+# A typical process for this market. A process stated in the JD, or reported for the company, replaces it.
+# Round types: recruiter_screen, assessment, coding, technical, system_design, case_study, take_home,
+# presentation, behavioral, hiring_manager, culture_fit, panel, executive, hr_final.
+interview_culture: Direct and detail-oriented. Processes are usually 2 to 4 rounds; take-home tasks are common in Germany and the Netherlands. Interviews in English are normal at international companies; local-language skills can matter for customer-facing roles.
+interview_rounds:
+  - type: recruiter_screen
+    name: HR or recruiter call
+    interviewer: HR or recruiter
+    focus: motivation, background, salary expectation, notice period, visa or Blue Card
+    duration_min: 30
+  - type: technical
+    name: Technical interview
+    interviewer: Team lead or senior engineer
+    focus: depth in your stack and past projects; how you work
+    duration_min: 60
+  - type: take_home
+    name: Take-home or case task
+    interviewer: Team
+    focus: a realistic task, then a walkthrough of your solution
+    duration_min: 120
+    optional: true
+  - type: culture_fit
+    name: Team interview
+    interviewer: Future teammates
+    focus: collaboration, communication, how you handle disagreement
+    duration_min: 45
+  - type: hiring_manager
+    name: Final with the manager
+    interviewer: Hiring manager or head of department
+    focus: expectations, growth, offer details
+    duration_min: 45
+interview_tips:
+  - Be precise and back claims with details; vague answers do not land well.
+  - Expect to walk through a take-home and defend your choices.
+  - Ask about the team's way of working, on-call and remote policy.

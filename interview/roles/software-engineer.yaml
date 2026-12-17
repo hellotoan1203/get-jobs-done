@@ -1,0 +1,57 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+# Used by /gjd:plan (question seeds, rounds), /gjd:mock (style, persona) and the grader (pitfalls).
+code: software-engineer
+kind: role
+name: Software Engineer (backend / full-stack)
+matches:
+  - software engineer
+  - software developer
+  - backend
+  - back-end
+  - full stack
+  - full-stack
+  - fullstack
+  - java developer
+  - python developer
+  - golang
+  - node.js
+  - .net developer
+  - web developer
+rounds_emphasis:
+  - recruiter_screen
+  - coding
+  - technical
+  - system_design
+  - behavioral
+probes:
+  - Coding fluency in one language, clean code, tests and edge cases
+  - Data structures and complexity at a practical level
+  - API design, data modelling, transactions and consistency
+  - Concurrency, caching, queues and failure handling
+  - Debugging and production incidents you handled
+  - Code review, testing strategy and delivery practices
+question_seeds:
+  - Design a REST API for a feature in the JD's domain, with pagination, errors and versioning
+  - Find and fix a race condition in code that updates a shared balance
+  - How would you make a slow endpoint ten times faster; walk through how you measure first
+  - Design a URL shortener or rate limiter and explain the bottleneck at 10x load
+  - Tell me about a production incident you owned from alert to postmortem
+  - How do you decide what to test, and what you do not test
+pitfalls:
+  - Jumping into code without clarifying inputs, edge cases and constraints
+  - Naming technologies without explaining why or what they cost
+  - No numbers on scale (requests per second, data size, latency)
+  - Saying "we" throughout without your own decisions
+  - Ignoring failure modes (retries, timeouts, idempotency)
+tips:
+  - Restate the problem and agree on the constraints before coding
+  - Start with a simple working solution, then improve it and state the complexity
+  - In design rounds, estimate scale first, then choose the data store and explain trade-offs
+  - Keep two or three incident and delivery stories ready with numbers
+terms:
+  - idempotency
+  - optimistic locking
+  - eventual consistency
+  - circuit breaker
+  - p99 latency
+  - CI/CD
