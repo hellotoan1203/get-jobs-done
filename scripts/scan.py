@@ -274,6 +274,16 @@ def cmd_ats(args) -> dict:
 
 
 # --- merge and rank --------------------------------------------------------------
+# Click and campaign trackers added by Facebook, Google, Microsoft, Mailchimp, etc.
+TRACKING_PARAMS = {"fbclid", "gclid", "gbraid", "wbraid", "dclid", "msclkid", "igshid", "yclid",
+                   "twclid", "ttclid", "li_fat_id", "mc_cid", "mc_eid", "_ga", "_gl", "ref_src"}
+
+
+def is_tracking_param(key: str) -> bool:
+    key = key.lower()
+    return key.startswith("utm_") or key in TRACKING_PARAMS
+
+
 def canonical_url(url: str | None) -> str | None:
     """Drop tracking parameters; return None for anything but an http(s) link."""
     if not url:
@@ -284,7 +294,7 @@ def canonical_url(url: str | None) -> str | None:
         return None
     if parts.scheme.lower() not in ("http", "https") or not parts.netloc or any(c in url for c in '<>"`\r\n'):
         return None
-    query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query) if not k.lower().startswith("utm_")]
+    query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query) if not is_tracking_param(k)]
     # Spaces and parentheses would break a Markdown link [title](url).
     path = parts.path.rstrip("/").replace(" ", "%20").replace("(", "%28").replace(")", "%29")
     return urllib.parse.urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path,

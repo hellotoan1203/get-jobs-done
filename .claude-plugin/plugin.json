@@ -1,6 +1,6 @@
 {
   "name": "gjd",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Interview prep and salary negotiation: analyze a JD against your resume, build a 1-month / 3-month / open-ended plan, run mock interviews graded against that plan, and turn the results into a salary anchor.",
   "author": {
     "name": "Get Job Done contributors"

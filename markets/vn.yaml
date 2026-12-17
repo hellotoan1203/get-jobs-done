@@ -44,6 +44,7 @@ xray_sites:
   - topcv.vn/viec-lam
   - vietnamworks.com
   - topdev.vn/viec-lam
+  - viecremote.com/jobs
   - linkedin.com/jobs/view
 ats_boards: []
 jobspy_sites:
@@ -94,6 +95,7 @@ webfetch_allowlist:
   - topdev.vn
   - topcv.vn
   - vietnamworks.com
+  - viecremote.com
   - glassdoor.com
   - linkedin.com
   # company news and filings
