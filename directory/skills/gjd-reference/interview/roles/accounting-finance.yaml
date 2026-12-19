@@ -1,0 +1,61 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+code: accounting-finance
+kind: role
+name: Accounting / Finance
+matches:
+  - accountant
+  - accounting
+  - chief accountant
+  - general ledger
+  - accounts payable
+  - accounts receivable
+  - auditor
+  - audit
+  - financial analyst
+  - fp&a
+  - controller
+  - financial controller
+  - finance manager
+  - tax
+  - bookkeeper
+  - kế toán
+  - kiểm toán
+  - tài chính
+rounds_emphasis:
+  - recruiter_screen
+  - assessment
+  - technical
+  - case_study
+  - hiring_manager
+  - behavioral
+probes:
+  - Accounting standards used in the market (local GAAP, IFRS, US GAAP) and closing process
+  - Reconciliations, accruals, journal entries and error correction
+  - Tax rules relevant to the role (VAT, corporate income tax, payroll tax)
+  - Excel and ERP skills (pivot tables, lookups, SAP, Oracle, local software)
+  - Budgeting, forecasting and variance analysis
+  - Controls, audit readiness and integrity under pressure
+question_seeds:
+  - Walk me through the month-end close you ran and how you shortened it
+  - Book the entries for a prepaid annual software licence and its monthly use
+  - The bank reconciliation is off by a small amount you cannot find; what do you do
+  - Explain a large budget variance to a non-finance manager
+  - Your manager asks you to move an expense into next month to hit a target; respond
+  - Excel test on lookups, pivot tables and a simple forecast
+pitfalls:
+  - Mixing up the standard used in the market (local rules versus IFRS)
+  - Explaining process without numbers (close days, error rate, savings)
+  - Weak Excel in a live test
+  - Bending rules when asked, or not knowing when to escalate
+tips:
+  - State the standards and software you know by name
+  - Bring close and audit stories with measurable improvements
+  - Practise a timed Excel test before the interview
+  - Show that you protect integrity and escalate correctly when pressed
+terms:
+  - month-end close
+  - accruals
+  - reconciliation
+  - IFRS
+  - variance analysis
+  - internal controls

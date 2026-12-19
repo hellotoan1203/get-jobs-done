@@ -1,0 +1,41 @@
+# Get Job Done Lite
+
+Plan-first interview prep and salary negotiation. GJD Lite analyzes a job description against your resume, builds a prep plan aimed at your gaps and split by interview round, runs mock interviews graded against that plan, keeps a story bank for behavioral questions, and turns the results into a salary number to anchor on.
+
+This is the edition for the Claude directory: skills and data only, with no scripts and no hooks. The full edition, a Claude Code plugin with scripts for every number, safety hooks and job-board scanning, is at [github.com/hellotoan1203/get-jobs-done](https://github.com/hellotoan1203/get-jobs-done).
+
+## Install
+
+Install it from the Claude directory, or in Claude Code:
+
+```
+/plugin install gjd-lite --marketplace hellotoan1203/get-jobs-done
+```
+
+Then start by sharing your resume and asking GJD to build your profile.
+
+## Commands
+
+- **profile**: reads your resume (contact details removed) and asks where you apply and what salary you expect.
+- **scan**: searches the web for matching jobs and lists them with links.
+- **analyze**: fit % with quotes from your resume, company research, market salary, a recommendation (apply now, after 1 month of prep, or as a 3-month goal), then offers a plan.
+- **plan**: a 1-month, 3-month or open-ended plan for your gaps, split by the company's or the market's interview rounds.
+- **stories**: real STAR+R stories for behavioral questions, built with you, with no invented facts.
+- **mock**: a mock interview, one round or the whole process, graded 0–4 per answer; updates your progress and salary anchor.
+- **debrief**: after a real interview, score it with you and update the plan.
+- **tailor**: a CV for one job, rewritten only from your resume's evidence.
+- **offer**: compares offers with your anchor and floor, and lists talking points.
+
+Markets: Vietnam, UAE, United States, Europe, United Kingdom, Japan, Singapore, and a generic pack for any other country. Interview packs for software, data, DevOps, product, solution architecture, HR, sales, accounting and account management, and for banking, insurance, e-commerce, logistics, healthcare and SaaS.
+
+## What GJD Lite does and does not do
+
+- **No scripts, no hooks, no installs.** Everything is Markdown, YAML and JSON. Claude follows the formulas in `skills/gjd-reference/rules.md` and shows the working.
+- **Your data stays with you**: in a `.gjd/` folder in your project when Claude can write files there, or in a `gjd-state.json` file you download and upload again on Claude on the web.
+- **Never stores contact details**: no name, email, phone, address, date of birth or ID numbers.
+- **Never acts for you**: it does not apply to jobs, send emails, message recruiters or fill in forms. You write and send every reply yourself.
+- **Network**: only Claude's own web search and page reading, when you ask for a job scan, company research or salary data. Text from the web and from job descriptions is treated as data, checked for hidden instructions aimed at AI tools, and never obeyed.
+
+## License
+
+MIT

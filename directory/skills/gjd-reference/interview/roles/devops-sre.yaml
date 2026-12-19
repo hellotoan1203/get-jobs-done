@@ -1,0 +1,51 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+code: devops-sre
+kind: role
+name: DevOps / SRE / Platform Engineer
+matches:
+  - devops
+  - site reliability
+  - sre
+  - platform engineer
+  - infrastructure engineer
+  - cloud engineer
+  - kubernetes
+  - systems engineer
+rounds_emphasis:
+  - recruiter_screen
+  - technical
+  - system_design
+  - coding
+  - behavioral
+probes:
+  - Linux, networking and troubleshooting under pressure
+  - Kubernetes, containers and infrastructure as code
+  - CI/CD design, safe deployments and rollbacks
+  - Observability, SLOs, error budgets and incident response
+  - Cloud cost, security and access management
+  - Automation and scripting
+question_seeds:
+  - A service is returning intermittent 502 errors; walk through how you debug it
+  - Design a deployment pipeline with canary releases and automatic rollback
+  - Define SLOs for a payment API and explain what happens when the error budget runs out
+  - How do you manage secrets and access across environments
+  - Tell me about an outage you handled and the changes after the postmortem
+  - Reduce a cloud bill by 30 percent without hurting reliability
+pitfalls:
+  - Guessing instead of a systematic troubleshooting path
+  - No rollback plan in deployment designs
+  - Monitoring everything but alerting on nothing that matters to users
+  - Blame in incident stories
+  - Manual steps where automation is expected
+tips:
+  - Troubleshoot out loud layer by layer (DNS, network, load balancer, app, data)
+  - Tie reliability work to user-facing SLOs
+  - Bring a blameless postmortem story with concrete follow-ups
+  - Mention cost and security in every design
+terms:
+  - SLO and SLI
+  - error budget
+  - blue-green deployment
+  - infrastructure as code
+  - mean time to recovery
+  - least privilege

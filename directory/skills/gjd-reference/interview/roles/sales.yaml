@@ -1,0 +1,58 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+code: sales
+kind: role
+name: Sales / Business Development
+matches:
+  - sales
+  - account executive
+  - business development
+  - bdr
+  - sdr
+  - sales development
+  - inside sales
+  - sales manager
+  - sales executive
+  - field sales
+  - pre-sales
+  - presales
+  - kinh doanh
+  - bán hàng
+rounds_emphasis:
+  - recruiter_screen
+  - hiring_manager
+  - presentation
+  - case_study
+  - behavioral
+  - executive
+probes:
+  - Track record against quota (attainment, deal size, cycle length, win rate)
+  - Pipeline building and prospecting discipline
+  - Discovery and qualification (pain, budget, decision process)
+  - Handling objections and negotiating without giving away margin
+  - Forecast accuracy and CRM hygiene
+  - Resilience and motivation after losses
+question_seeds:
+  - Sell me this product; the interviewer plays a busy buyer (role-play)
+  - Walk me through your biggest deal from first contact to signature
+  - Your pipeline covers only half of next quarter's target; what do you do this week
+  - The customer says your price is 30 percent too high; respond
+  - How do you qualify a lead, and when do you walk away from one
+  - Tell me about a deal you lost and what you changed afterwards
+pitfalls:
+  - Pitching features before asking questions in a role-play
+  - Vague results without quota and attainment numbers
+  - Discounting as the first answer to objections
+  - Blaming product, marketing or the territory for misses
+  - No questions back to the interviewer (a sales interview is itself a sale)
+tips:
+  - Know your numbers by heart (quota, attainment by year, average deal size, cycle length)
+  - In role-plays, open with discovery questions and close with a clear next step
+  - Use one framework consistently (for example MEDDICC or BANT) and explain it simply
+  - Ask about quota, territory, ramp time and how commission is paid
+terms:
+  - quota attainment
+  - pipeline coverage
+  - MEDDICC
+  - BANT
+  - ACV
+  - win rate

@@ -1,0 +1,54 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+code: data-scientist
+kind: role
+name: Data Scientist / ML Engineer
+matches:
+  - data scientist
+  - data science
+  - machine learning
+  - ml engineer
+  - ai engineer
+  - applied scientist
+  - deep learning
+  - nlp
+  - computer vision
+  - llm
+rounds_emphasis:
+  - recruiter_screen
+  - coding
+  - technical
+  - case_study
+  - system_design
+  - behavioral
+probes:
+  - Statistics and experiment design (A/B tests, power, bias)
+  - Model choice, evaluation metrics and their business meaning
+  - Feature engineering, leakage and validation strategy
+  - Productionising models (serving, monitoring, drift, retraining)
+  - For LLM roles, retrieval, evaluation, cost and safety
+  - Turning a vague business question into a measurable problem
+question_seeds:
+  - How would you measure whether a new recommendation model improves revenue; design the experiment
+  - Your model has 95 percent accuracy on imbalanced data; what do you check
+  - Walk through a model you shipped, from problem framing to monitoring in production
+  - Design a churn prediction system and explain how the business will act on it
+  - How would you evaluate a retrieval-augmented assistant before launch
+  - Explain a p-value and a common way people misuse it
+pitfalls:
+  - Optimising a metric that does not match the business goal
+  - Data leakage in features or validation splits
+  - No plan for monitoring and retraining after launch
+  - Explaining algorithms in depth but not the decision the model supports
+  - Overclaiming impact without a controlled comparison
+tips:
+  - Start from the decision and the metric, then the data, then the model
+  - State the baseline and how much your model beat it
+  - Mention how you would monitor drift and when you would retrain
+  - Keep one end-to-end project story with a measured business result
+terms:
+  - precision and recall
+  - AUC
+  - statistical power
+  - data leakage
+  - concept drift
+  - offline versus online evaluation

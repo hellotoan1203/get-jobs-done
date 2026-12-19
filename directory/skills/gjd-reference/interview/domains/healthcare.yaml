@@ -1,0 +1,42 @@
+# GJD interview pack (domain). Plain data only; reviewed packs are trusted input (tier T0).
+code: healthcare
+kind: domain
+name: Healthcare, health tech and life sciences
+matches:
+  - healthcare
+  - health care
+  - health tech
+  - healthtech
+  - hospital
+  - medical
+  - clinical
+  - pharma
+  - life sciences
+  - biotech
+probes:
+  - Patient data privacy and security (HIPAA in the US, GDPR special-category data in the EU)
+  - Interoperability standards (HL7, FHIR, DICOM)
+  - Reliability and safety of clinical workflows
+  - Regulated software and validation (medical device rules where they apply)
+  - Working with clinicians as users and stakeholders
+question_seeds:
+  - Design an API that shares patient records with partner clinics using FHIR
+  - How do you protect patient data in logs, analytics and test environments
+  - A clinical workflow tool goes down during a shift; what is your design for resilience
+  - How would you validate a model that flags high-risk patients before use
+  - Tell me about working with users who have little time, such as doctors or nurses
+pitfalls:
+  - Real patient data in test environments or logs
+  - No consent or access audit design
+  - Treating clinical risk like ordinary product risk
+tips:
+  - Mention data minimisation, de-identification and access audit by default
+  - Name the interoperability standard you would use and why
+  - Show respect for clinical safety and the validation process
+terms:
+  - PHI
+  - HIPAA (US)
+  - HL7 FHIR
+  - DICOM
+  - de-identification
+  - clinical validation

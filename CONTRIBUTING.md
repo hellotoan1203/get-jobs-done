@@ -48,6 +48,7 @@ Interview packs tell the mock interviewer and the plan what interviewers in one 
 ## Code changes
 
 - Skills (`skills/`), subagents (`agents/`), schemas (`schemas/`) and scripts (`scripts/`) are the single source. The ChatGPT, Gemini and claude.ai builds are generated from them with `python build.py`. Never edit `dist/`.
+- **GJD Lite** (`directory/`), the Claude directory edition, is generated too: skills and data only, because the directory accepts scripts and hooks only from Verified organizations. Its own text is in `adapters/directory/` (skills, `rules.md` with every formula, README). After changing skills, agents, schemas or packs, run `python build.py` and commit `directory/`; `python build.py --check` fails when it is out of date or breaks a directory rule. When a script's logic changes, update the matching formula in `adapters/directory/rules.md`.
 - Scripts use the Python standard library only (3.8+). JobSpy is the one optional dependency, and it runs in its own virtualenv.
 - Before a pull request:
   ```

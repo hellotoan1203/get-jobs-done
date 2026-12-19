@@ -1,0 +1,149 @@
+# GJD market pack: United Arab Emirates
+# Plain data only (no free-form prompts). Reviewed packs are trusted input (tier T0).
+code: uae
+name: United Arab Emirates
+locations: [Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, Umm Al Quwain]
+# ISO 3166-1 alpha-2 codes this pack covers
+countries:
+  - AE
+
+# --- /gjd:scan ---
+# Google X-ray targets (site: filters), on top of the generic ones (Greenhouse, Lever, Ashby).
+xray_sites:
+  - linkedin.com/jobs/view
+  - bayt.com/en/uae/jobs
+  - gulftalent.com
+  - naukrigulf.com
+# Company boards always read through their public APIs, e.g. "greenhouse:examplebank", "lever:examplefintech".
+ats_boards: []
+# JobSpy sites and the Indeed country name JobSpy expects.
+jobspy_sites:
+  - indeed
+  - linkedin
+  - bayt
+  - google
+jobspy_country_indeed: united arab emirates
+
+defaults:
+  currency: AED
+  period: month
+  basis: total_package
+  mock_language: en
+
+salary_sources:
+  - name: Levels.fyi
+    url: https://www.levels.fyi/t/software-engineer/locations/united-arab-emirates
+  - name: Bayt Salaries
+    url: https://www.bayt.com/en/uae/salaries/
+  - name: GulfTalent
+    url: https://www.gulftalent.com/
+  - name: Hays Salary Guide (GCC)
+    url: https://www.hays.ae/salary-guide
+  - name: Michael Page Salary Guide (UAE)
+    url: https://www.michaelpage.ae/salary-guide
+  - name: Cooper Fitch Salary Guide
+    url: https://www.cooperfitch.ae/
+
+job_boards:
+  - name: LinkedIn
+    domain: linkedin.com
+    region: ae
+  - name: Bayt
+    domain: bayt.com
+  - name: GulfTalent
+    domain: gulftalent.com
+  - name: Naukrigulf
+    domain: naukrigulf.com
+
+package:
+  components:
+    - id: basic
+      note: Base salary. End-of-service gratuity is calculated on basic only.
+    - id: housing
+      note: Housing allowance, monthly or paid in advance; sometimes company accommodation instead.
+    - id: transport
+      note: Transport allowance or company car.
+    - id: annual_flight
+      note: Return ticket to the home country once a year, sometimes for the family too.
+    - id: medical_insurance
+      note: Health insurance is mandatory; check the tier and whether family is covered.
+    - id: gratuity
+      note: End-of-service gratuity on basic salary (UAE Labour Law; private sector).
+  notes:
+    - There is no personal income tax, so offers are compared on the monthly total package.
+    - A low basic share lowers gratuity and any bonus defined as a multiple of basic.
+    - Annual bonus is often discretionary; ask whether it is guaranteed and how it is calculated.
+
+# --- /gjd:offer ---
+# Components an offer here usually includes; a missing one is worth asking about.
+offer_expected_components:
+  - basic
+  - housing
+  - transport
+  - annual_flight
+  - medical_insurance
+# End-of-service gratuity accrues 21 days of basic pay per year for the first five years
+# (UAE Labour Law, private sector). Used to value offers with different basic shares.
+gratuity_days_per_year: 21
+
+negotiation:
+  culture: Negotiate on the total monthly package, but get the split between basic and each allowance in writing.
+  tips:
+    - Ask for the full breakdown (basic, housing, transport, other) before you answer a number.
+    - Compare offers on total package and on basic separately; basic drives gratuity.
+    - Visa, medical cover for family, flights and notice period are negotiable items too.
+    - If the employer names a number first, do not counter at once; reset it with market data, then give your number.
+
+# Domains GJD's researchers may fetch (subdomains included). Everything else is
+# reached only through WebSearch result snippets.
+webfetch_allowlist:
+  # salary and jobs
+  - levels.fyi
+  - bayt.com
+  - gulftalent.com
+  - hays.ae
+  - michaelpage.ae
+  - cooperfitch.ae
+  - glassdoor.com
+  - linkedin.com
+  - naukrigulf.com
+  # company news and filings
+  - thenationalnews.com
+  - gulfnews.com
+  - khaleejtimes.com
+  - zawya.com
+  - arabianbusiness.com
+  - dfm.ae
+  - adx.ae
+  - centralbank.ae
+
+# --- /gjd:plan and /gjd:mock: interview rounds ---
+# A typical process for this market. A process stated in the JD, or reported for the company, replaces it.
+# Round types: recruiter_screen, assessment, coding, technical, system_design, case_study, take_home,
+# presentation, behavioral, hiring_manager, culture_fit, panel, executive, hr_final.
+interview_culture: Relationship-driven and fast once a decision is made. Many hires go through agencies; senior roles often meet senior leadership. Salary expectations and notice period come up early.
+interview_rounds:
+  - type: recruiter_screen
+    name: Recruiter or agency call
+    interviewer: Recruiter or agency consultant
+    focus: background, notice period, visa status, salary expectation (package)
+    duration_min: 30
+  - type: hiring_manager
+    name: Hiring manager interview
+    interviewer: Hiring manager
+    focus: experience, fit, scope of the role, often by video
+    duration_min: 60
+  - type: technical
+    name: Technical or case interview
+    interviewer: Senior team member
+    focus: technical depth, a case or a presentation for senior roles
+    duration_min: 60
+  - type: executive
+    name: Final with leadership
+    interviewer: Senior leader or executive
+    focus: motivation, stability, relationship and trust
+    duration_min: 45
+interview_tips:
+  - Discuss the full package (basic, housing, transport), not one number.
+  - Build rapport; relationship and trust matter in final rounds.
+  - Show you plan to stay; employers worry about short stays after relocation.

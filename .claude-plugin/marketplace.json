@@ -12,6 +12,14 @@
       "description": "Interview prep and salary negotiation: JD analysis, prep plans, graded mock interviews, salary anchor.",
       "category": "productivity",
       "tags": ["job-search", "interview", "salary"]
+    },
+    {
+      "name": "gjd-lite",
+      "displayName": "Get Job Done Lite",
+      "source": "./directory",
+      "description": "The Claude directory edition of GJD: skills and data only, with no scripts or hooks.",
+      "category": "productivity",
+      "tags": ["job-search", "interview", "salary"]
     }
   ]
 }

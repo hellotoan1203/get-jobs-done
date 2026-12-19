@@ -1,0 +1,142 @@
+# GJD market pack: Vietnam
+# Plain data only (no free-form prompts). Reviewed packs are trusted input (tier T0).
+code: vn
+name: Vietnam
+locations: [Ho Chi Minh City, Hanoi, Da Nang, Can Tho, Hai Phong]
+# ISO 3166-1 alpha-2 codes this pack covers
+countries:
+  - VN
+
+defaults:
+  currency: VND
+  period: month
+  basis: gross
+  mock_language: vi
+
+salary_sources:
+  - name: ITviec Salary Report
+    url: https://itviec.com/blog/
+  - name: TopDev Vietnam IT Market Report
+    url: https://topdev.vn/
+  - name: VietnamWorks / Navigos Salary Report
+    url: https://www.vietnamworks.com/
+  - name: Glassdoor Vietnam
+    url: https://www.glassdoor.com/Salaries/vietnam-salary-SRCH_IL.0,7_IN251.htm
+  - name: Levels.fyi
+    url: https://www.levels.fyi/
+
+job_boards:
+  - name: ITviec
+    domain: itviec.com
+  - name: TopCV
+    domain: topcv.vn
+  - name: VietnamWorks
+    domain: vietnamworks.com
+  - name: TopDev
+    domain: topdev.vn
+  - name: LinkedIn
+    domain: linkedin.com
+    region: vn
+
+# --- /gjd:scan ---
+xray_sites:
+  - itviec.com/it-jobs
+  - topcv.vn/viec-lam
+  - vietnamworks.com
+  - topdev.vn/viec-lam
+  - viecremote.com/jobs
+  - linkedin.com/jobs/view
+ats_boards: []
+jobspy_sites:
+  - indeed
+  - linkedin
+  - google
+jobspy_country_indeed: vietnam
+
+package:
+  components:
+    - id: base
+      note: Monthly salary. Ask whether the number is gross (before tax and insurance) or net.
+    - id: thirteenth_month
+      note: 13th-month salary at Tet is common; check whether it is guaranteed and pro-rated.
+    - id: bonus
+      note: Performance or project bonus; ask how it is calculated and how often it is paid.
+    - id: allowances
+      note: Lunch, phone, parking or transport allowances; some are tax-free up to a limit.
+    - id: insurance
+      note: Social, health and unemployment insurance are mandatory; check the salary they are calculated on.
+    - id: private_healthcare
+      note: Extra private health insurance, sometimes for family too.
+    - id: equity
+      note: Stock options or ESOP, mostly at startups and foreign tech companies.
+  notes:
+    - Offers are often quoted net; always confirm gross vs net before comparing.
+    - Some employers pay mandatory insurance on a lower contract salary than the real one; ask which salary is declared.
+    - Salary reviews are usually yearly; ask when the first review happens.
+
+# --- /gjd:offer ---
+offer_expected_components:
+  - base
+  - insurance
+  - thirteenth_month
+
+negotiation:
+  culture: Ask early whether the number is gross or net and whether the 13th month is guaranteed. Recruiters often ask for current salary first; you may give your expected range instead.
+  tips:
+    - Confirm gross vs net, and whether insurance is paid on the full salary.
+    - Treat the 13th month and the bonus separately; ask what is guaranteed.
+    - Probation is usually up to two months for skilled roles; ask for full salary during probation.
+    - If the employer names a number first, do not counter at once; reset it with market data, then give your number.
+
+# Domains GJD's researchers may fetch (subdomains included).
+webfetch_allowlist:
+  # salary and jobs
+  - itviec.com
+  - topdev.vn
+  - topcv.vn
+  - vietnamworks.com
+  - viecremote.com
+  - glassdoor.com
+  - linkedin.com
+  # company news and filings
+  - vnexpress.net
+  - cafef.vn
+  - vietnamnet.vn
+  - tuoitre.vn
+  - thanhnien.vn
+  - vir.com.vn
+  - e.vnexpress.net
+  - hsx.vn
+  - hnx.vn
+
+# --- /gjd:plan and /gjd:mock: interview rounds ---
+# A typical process for this market. A process stated in the JD, or reported for the company, replaces it.
+# Round types: recruiter_screen, assessment, coding, technical, system_design, case_study, take_home,
+# presentation, behavioral, hiring_manager, culture_fit, panel, executive, hr_final.
+interview_culture: Friendly but structured. Common steps are an HR call, a test (coding, English or IQ at some companies), a technical interview with the team lead, and a final with a manager where the offer is often discussed. Foreign companies may run a round in English.
+interview_rounds:
+  - type: recruiter_screen
+    name: HR call
+    interviewer: HR
+    focus: background, reason for change, expected salary (gross or net), notice period
+    duration_min: 20
+  - type: assessment
+    name: Test
+    interviewer: Online or on-site test
+    focus: coding test, English test, or logic test at some companies
+    duration_min: 60
+    optional: true
+  - type: technical
+    name: Technical interview
+    interviewer: Team lead or senior engineer
+    focus: depth in the stack, past projects, live coding or design questions
+    duration_min: 60
+  - type: hiring_manager
+    name: Manager interview
+    interviewer: Manager or director
+    focus: fit, career goals, salary discussion
+    duration_min: 45
+interview_tips:
+  - Say clearly whether your expected salary is gross or net.
+  - Prepare to explain your reason for leaving positively.
+  - For foreign companies, prepare a self-introduction and project stories in English.

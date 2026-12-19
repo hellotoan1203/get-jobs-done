@@ -8,6 +8,7 @@ Targets:
   dist/chatgpt/    instructions.md (paste into a Custom GPT) + knowledge/ (upload; Code Interpreter on)
   dist/gemini/     gem-instructions.md (paste into a Gem) + knowledge/ (upload)
   dist/claude-ai/  gjd/ skill folder and gjd.zip (upload under Settings > Capabilities > Skills)
+  directory/       GJD Lite, the Claude directory edition: skills and data only (committed; submit this folder)
 
 The Claude Code plugin itself is the repository root and needs no build.
 Sources: adapters/chat/instructions.md, skills/*/SKILL.md, agents/*.md,
@@ -155,6 +156,156 @@ def scripts_doc() -> str:
         f"\n## {name}\n```python\n{(ROOT / 'scripts' / name).read_text(encoding='utf-8').strip()}\n```\n" for name in SCRIPTS)
 
 
+# --- Claude directory edition (GJD Lite) -------------------------------------
+# The directory accepts plugins with scripts or hooks only from Verified organizations, so GJD Lite is
+# skills and data only: Markdown, YAML and JSON. It is generated into directory/ (committed, because the
+# directory reads the repository) and submitted as that folder.
+DIRECTORY = ROOT / "directory"
+LITE_SRC = ROOT / "adapters" / "directory"
+LITE_COMMANDS = ["profile", "scan", "analyze", "plan", "stories", "mock", "debrief", "tailor", "offer"]
+LITE_ROLES = CHAT_ROLES[:2] + ["job-scout"] + CHAT_ROLES[2:]
+LITE_HEADER = ("> **First read `rules.md` in the `gjd-reference` skill** (this plugin's `skills/gjd-reference/` folder, "
+               "next to this skill's folder). Follow its rules on data, safety and formulas. The packs, schemas and roles "
+               "it names are in that folder.\n\n")
+# The roles and schemas name the full edition's scripts; in Lite, Claude applies the formulas in rules.md.
+LITE_SUBS = [
+    (r"(?:are )?written by scripts/score\.py fit --write, never by the model",
+     "are computed with the fit formula (F1), never estimated"),
+    (r"Used by /gjd:(\w+)", r"Used by the \1 skill"),
+    (r"`?/gjd:(\w+)`?", r"the \1 skill"),
+    (r"`?(?:scripts/)?research\.py(?: salary-merge)?`?", "the salary-merge formula (F2)"),
+    (r"(?:JSON )?from `?(?:scripts/)?interview\.py rounds`?", "from the rounds step in rules.md"),
+    (r"`?(?:scripts/)?interview\.py rounds`?", "the rounds step in rules.md"),
+    (r"`?(?:scripts/)?interview\.py pick`?", "the pack choice in rules.md"),
+    (r"`?(?:scripts/)?score\.py fit(?: --write)?`?", "the fit formula (F1)"),
+    (r"`?(?:scripts/)?(?:tailor|stories)\.py check`?", "the honesty check (F10)"),
+    (r"`?(?:scripts/)?offer\.py`?", "the offer formula (F9)"),
+    (r"`?(?:scripts/)?plans\.py`?", "the multi-job formula (F8)"),
+    (r"`?(?:scripts/)?scan\.py merge`?", "the scan"),
+    (r"\b([Aa]|[Tt]he) script\b", "GJD"),
+]
+LITE_TEXT_SUFFIXES = {".md", ".json", ".yaml", ".yml"}
+LITE_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg"}
+LITE_FORBIDDEN = [  # text the directory refuses from unverified publishers, or that names the full edition's code
+    (r"\.py\b", "names a Python file"),
+    (r"\b(?:pip|npm|uv) (?:install|ci|run)\b", "an install command"),
+    (r"\b(?:curl|wget)\s", "a download command"),
+    (r"\|\s*(?:ba)?sh\b", "pipes into a shell"),
+    (r"\b(?:npx|uvx|pipx|bunx)\b", "a package launcher"),
+    (r"CLAUDE_PLUGIN_(?:ROOT|DATA)", "a plugin path variable"),
+    (r"!`", "an inline shell line"),
+    (r"(?:^|\s)@\.", "attaches a dot file"),
+]
+
+
+def lite_text(text: str) -> str:
+    for pattern, repl in LITE_SUBS:
+        text = re.sub(pattern, repl, text)
+    # A replacement that starts a sentence starts with a capital.
+    return re.sub(r"(\. |^|\n- )(the |a )(?=(?:salary-merge|fit|honesty|offer|multi-job|rounds|pack|scan|\w+ skill))",
+                  lambda m: m.group(1) + m.group(2).capitalize(), text)
+
+
+def lite_roles_doc() -> str:
+    parts = ["# GJD roles\n\nIn the full edition each role is a separate assistant with limited access. In GJD Lite you do each "
+             "role yourself: read only what its input lists, keep to its rules, and keep its output to its schema in "
+             "schemas.json. Where a role says GJD computes or checks something, apply the matching formula in rules.md.\n"]
+    for name in LITE_ROLES:
+        meta, body = strip_frontmatter((ROOT / "agents" / f"{name}.md").read_text(encoding="utf-8"))
+        parts.append(f"\n---\n\n# Role: {name}\n_{meta.get('description', '')}_\n{body.strip()}\n")
+    return lite_text("".join(parts))
+
+
+def build_directory(out: Path) -> Path:
+    if out.exists():
+        shutil.rmtree(out)
+    version = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
+    manifest = {
+        "name": "gjd-lite",
+        "version": version,
+        "description": "Get Job Done Lite: plan-first interview prep and salary negotiation. Analyze a job description "
+                       "against your resume, build a prep plan split by interview round, practise graded mock "
+                       "interviews, keep a story bank and get a salary anchor. Skills and data only.",
+        "author": {"name": "Get Job Done contributors"},
+        "license": "MIT",
+        "homepage": "https://github.com/hellotoan1203/get-jobs-done",
+        "repository": "https://github.com/hellotoan1203/get-jobs-done",
+        "keywords": ["job-search", "interview", "salary", "career"],
+    }
+    write(out / ".claude-plugin" / "plugin.json", json.dumps(manifest, indent=2) + "\n")
+    for icon in ("icon.png", "icon.jpg"):  # added later; copied when present
+        if (ROOT / ".claude-plugin" / icon).exists():
+            shutil.copy(ROOT / ".claude-plugin" / icon, out / ".claude-plugin" / icon)
+    write(out / "README.md", (LITE_SRC / "README.md").read_text(encoding="utf-8"))
+    write(out / "LICENSE", (ROOT / "LICENSE").read_text(encoding="utf-8"))
+    for name in LITE_COMMANDS:
+        text = (LITE_SRC / "skills" / f"{name}.md").read_text(encoding="utf-8")
+        m = re.match(r"^---\n.*?\n---\n", text, re.DOTALL)
+        if not m:
+            raise SystemExit(f"adapters/directory/skills/{name}.md has no frontmatter")
+        write(out / "skills" / name / "SKILL.md", m.group(0) + "\n" + LITE_HEADER + text[m.end():].lstrip("\n"))
+    ref = out / "skills" / "gjd-reference"
+    write(ref / "SKILL.md", (LITE_SRC / "reference.md").read_text(encoding="utf-8"))
+    write(ref / "rules.md", (LITE_SRC / "rules.md").read_text(encoding="utf-8"))
+    write(ref / "roles.md", lite_roles_doc())
+    write(ref / "schemas.json", lite_text(schemas_bundle()))
+    packs = [(p, ref / "markets" / p.name) for p in sorted((ROOT / "markets").glob("*.yaml"))]
+    packs += [(p, ref / "interview" / p.parent.name / p.name) for p in sorted((ROOT / "interview").glob("*/*.yaml"))]
+    for p, dest in packs:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(p, dest)
+    return out
+
+
+def check_directory(folder: Path) -> list[str]:
+    """The Claude directory's rules for publishers that are not Verified organizations."""
+    problems, text_bytes = [], 0
+    files = [f for f in folder.rglob("*") if f.is_file()]
+    for f in files:
+        rel = f.relative_to(folder).as_posix()
+        suffix = f.suffix.lower()
+        data = f.read_bytes()
+        if suffix in LITE_IMAGE_SUFFIXES:
+            continue
+        if suffix not in LITE_TEXT_SUFFIXES and rel != "LICENSE":
+            problems.append(f"directory: {rel}: file type not accepted")
+            continue
+        if f.name.lower() in {"hooks.json", ".mcp.json", ".lsp.json", "monitors.json", "claude.md", "agents.md"}:
+            problems.append(f"directory: {rel}: not accepted from unverified publishers")
+        if data.startswith(b"#!") or b"\x00" in data:
+            problems.append(f"directory: {rel}: starts with #! or holds a NUL byte")
+        text_bytes += len(data)
+        text = data.decode("utf-8", errors="replace")
+        for pattern, why in LITE_FORBIDDEN:
+            m = re.search(pattern, text, re.MULTILINE)
+            if m:
+                line = text.count("\n", 0, m.start()) + 1
+                problems.append(f"directory: {rel}:{line}: {why} ({m.group(0).strip()!r})")
+    if text_bytes > 500 * 1024:
+        problems.append(f"directory: text files are {text_bytes // 1024} KiB together, over 500 KiB")
+    if len(files) > 512:
+        problems.append(f"directory: {len(files)} files, over 512")
+    for skill in sorted((folder / "skills").iterdir()):
+        meta, _ = strip_frontmatter((skill / "SKILL.md").read_text(encoding="utf-8"))
+        if meta.get("name") != skill.name:
+            problems.append(f"directory: skills/{skill.name}: frontmatter name is {meta.get('name')!r}")
+        if not meta.get("description") or len(meta["description"]) > 1024:
+            problems.append(f"directory: skills/{skill.name}: description missing or over 1024 characters")
+    words = len((folder / "README.md").read_text(encoding="utf-8").split())
+    if words < 40:
+        problems.append(f"directory: README.md has {words} words, under 40")
+    print(f"{'directory':10} {len(files)} files, {text_bytes // 1024} KiB of text (limit 500), "
+          f"{len(list((folder / 'skills').iterdir()))} skills")
+    return problems
+
+
+def same_tree(a: Path, b: Path) -> bool:
+    def snapshot(root: Path) -> dict:
+        return {f.relative_to(root).as_posix(): f.read_bytes().replace(b"\r\n", b"\n")
+                for f in root.rglob("*") if f.is_file()} if root.exists() else {}
+    return snapshot(a) == snapshot(b)
+
+
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -270,6 +421,10 @@ def main() -> int:
     out = Path(tempfile.mkdtemp()) / "dist" if args.check else args.out
     report = build(out)
     problems = check(out, report)
+    lite = build_directory(out / "directory" if args.check else DIRECTORY)
+    problems += check_directory(lite)
+    if args.check and not same_tree(lite, DIRECTORY):
+        problems.append("directory: directory/ is out of date with its sources; run python build.py and commit it")
     if args.check:
         shutil.rmtree(out.parent, ignore_errors=True)
     if problems:

@@ -1,0 +1,17 @@
+{
+  "name": "gjd-lite",
+  "version": "0.3.0",
+  "description": "Get Job Done Lite: plan-first interview prep and salary negotiation. Analyze a job description against your resume, build a prep plan split by interview round, practise graded mock interviews, keep a story bank and get a salary anchor. Skills and data only.",
+  "author": {
+    "name": "Get Job Done contributors"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/hellotoan1203/get-jobs-done",
+  "repository": "https://github.com/hellotoan1203/get-jobs-done",
+  "keywords": [
+    "job-search",
+    "interview",
+    "salary",
+    "career"
+  ]
+}

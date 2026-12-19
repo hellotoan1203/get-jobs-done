@@ -1,3 +1,5 @@
+<p align="center"><img src=".claude-plugin/icon.png" alt="Get Job Done logo" width="160"></p>
+
 # Get Job Done
 
 **Get ready for the interview, then get paid what you're worth.**
@@ -148,7 +150,7 @@ Tell GJD what you were asked and how you answered. You agree on the scores toget
 - **Try it first** with the fictional resume and job posts in [`examples/`](examples/):
   `/gjd:profile examples/resume.md`, then `/gjd:analyze examples/jd-solution-architect-dubai.md`.
 - **Several similar jobs?** `/gjd:plan --all` builds one plan that covers the skills most of them need.
-- **Not in Claude Code?** GJD can also be built for ChatGPT, Gemini and claude.ai with `python build.py`. Job scan needs Claude Code.
+- **Not in Claude Code?** GJD Lite, in [`directory/`](directory/), is the edition for the Claude directory: skills and data only, no scripts or hooks, so Claude applies the formulas itself. GJD can also be built for ChatGPT, Gemini and claude.ai with `python build.py`. Job-board scanning needs the full Claude Code plugin.
 
 ## What GJD runs and where data goes
 

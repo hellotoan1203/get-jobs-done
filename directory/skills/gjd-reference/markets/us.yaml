@@ -1,0 +1,159 @@
+# GJD market pack: United States
+# Plain data only (no free-form prompts). Reviewed packs are trusted input (tier T0).
+code: us
+name: United States
+locations: [San Francisco Bay Area, Seattle, New York, Austin, Boston, Los Angeles, Chicago, Denver]
+# ISO 3166-1 alpha-2 codes this pack covers
+countries:
+  - US
+
+defaults:
+  currency: USD
+  period: year
+  basis: gross          # base salary before tax; bonus and equity are separate components
+  mock_language: en
+
+salary_sources:
+  - name: Levels.fyi
+    url: https://www.levels.fyi/
+  - name: US Bureau of Labor Statistics, Occupational Employment and Wage Statistics
+    url: https://www.bls.gov/oes/
+  - name: H-1B salary disclosures (US Department of Labor LCA data)
+    url: https://h1bdata.info/
+  - name: Built In salaries
+    url: https://builtin.com/salaries
+  - name: Glassdoor
+    url: https://www.glassdoor.com/Salaries/
+  - name: Dice Tech Salary Report
+    url: https://www.dice.com/technologists/ebooks/tech-salary-report/
+
+job_boards:
+  - name: LinkedIn
+    domain: linkedin.com
+  - name: Indeed
+    domain: indeed.com
+  - name: Wellfound
+    domain: wellfound.com
+  - name: Built In
+    domain: builtin.com
+  - name: Dice
+    domain: dice.com
+  - name: ZipRecruiter
+    domain: ziprecruiter.com
+
+# --- /gjd:scan ---
+xray_sites:
+  - linkedin.com/jobs/view
+  - wellfound.com/jobs
+  - builtin.com/job
+  - dice.com/job-detail
+  - jobs.smartrecruiters.com
+  - apply.workable.com
+ats_boards: []
+jobspy_sites:
+  - indeed
+  - linkedin
+  - zip_recruiter
+  - glassdoor
+  - google
+jobspy_country_indeed: usa
+
+package:
+  components:
+    - id: base
+      note: Annual base salary, gross.
+    - id: bonus
+      note: Annual target bonus, usually a percentage of base; ask how much was actually paid last year.
+    - id: equity
+      note: RSUs or stock options; ask the grant value, vesting schedule (often 4 years with a 1-year cliff) and, for options, the strike price.
+    - id: sign_on
+      note: One-time sign-on bonus; check the clawback if you leave within a year or two.
+    - id: health_insurance
+      note: Employer health plan; compare the monthly premium you pay, the deductible and family cover.
+    - id: retirement
+      note: 401(k) employer match, e.g. 50% of contributions up to 6% of salary.
+    - id: pto
+      note: Paid time off and holidays; there is no federal minimum.
+    - id: relocation
+      note: Relocation package or lump sum.
+  notes:
+    - Tech offers are compared on total compensation (base + bonus + yearly equity value); Levels.fyi reports it that way.
+    - Employment is usually at will and there is no statutory severance; ask about the company's severance policy.
+    - Several states require a pay range in job postings (California, Colorado, New York, Washington and others); use it as a reference point.
+    - Visa sponsorship (H-1B, L-1, O-1) is a separate question; ask early if you need it.
+
+# --- /gjd:offer ---
+offer_expected_components:
+  - base
+  - health_insurance
+  - retirement
+
+negotiation:
+  culture: Negotiating is expected, and most offers have room, especially in equity and sign-on bonus. Recruiters ask for your expectations early; several states and cities ban questions about your current pay.
+  tips:
+    - Negotiate total compensation, not only base; equity and sign-on are often easier to move.
+    - A competing offer is the strongest lever; mention it factually.
+    - Ask for the full offer in writing, including the vesting schedule and bonus target.
+    - Check the cost of health insurance; it changes the real value of an offer.
+    - If the employer names a number first, do not counter at once; reset it with market data, then give your number.
+
+# Domains GJD's researchers may fetch (subdomains included).
+webfetch_allowlist:
+  # salary and jobs
+  - levels.fyi
+  - bls.gov
+  - h1bdata.info
+  - builtin.com
+  - dice.com
+  - glassdoor.com
+  - indeed.com
+  - wellfound.com
+  # company news and filings
+  - sec.gov
+  - techcrunch.com
+  - wsj.com
+  - cnbc.com
+  - businessinsider.com
+  - layoffs.fyi
+
+# --- /gjd:plan and /gjd:mock: interview rounds ---
+# A typical process for this market. A process stated in the JD, or reported for the company, replaces it.
+# Round types: recruiter_screen, assessment, coding, technical, system_design, case_study, take_home,
+# presentation, behavioral, hiring_manager, culture_fit, panel, executive, hr_final.
+interview_culture: Structured and fast. Most tech companies run a recruiter screen, one technical screen, then a loop of four or five interviews in one day (onsite or video). Behavioral questions follow STAR, and interviewers write independent feedback that a hiring committee or the hiring manager reviews.
+interview_rounds:
+  - type: recruiter_screen
+    name: Recruiter screen
+    interviewer: Recruiter
+    focus: background, motivation, visa, salary expectations, timeline
+    duration_min: 30
+  - type: coding
+    name: Technical phone screen
+    interviewer: Engineer on the team
+    focus: one or two coding problems, talking through the approach
+    duration_min: 60
+  - type: system_design
+    name: System design
+    interviewer: Senior or staff engineer
+    focus: design a system at scale; requirements, trade-offs, bottlenecks
+    duration_min: 60
+  - type: coding
+    name: Coding (loop)
+    interviewer: Engineer
+    focus: data structures and algorithms or practical coding
+    duration_min: 60
+  - type: behavioral
+    name: Behavioral
+    interviewer: Manager or cross-team interviewer
+    focus: ownership, conflict, failure, impact; STAR with numbers
+    duration_min: 45
+  - type: hiring_manager
+    name: Hiring manager
+    interviewer: Hiring manager
+    focus: team fit, scope, past impact, career goals
+    duration_min: 45
+interview_tips:
+  - Prepare a 60-second pitch covering who you are, your biggest result and why this role.
+  - Quantify results; US interviewers expect numbers and your own part, not the team's.
+  - Think aloud in coding and design rounds; silence reads as being stuck.
+  - Ask about team, scope and how performance is measured; asking nothing reads as low interest.

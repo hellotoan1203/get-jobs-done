@@ -1,0 +1,51 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+code: data-engineer
+kind: role
+name: Data Engineer
+matches:
+  - data engineer
+  - data engineering
+  - analytics engineer
+  - etl developer
+  - data platform
+  - big data
+  - data pipeline
+  - dataops
+rounds_emphasis:
+  - recruiter_screen
+  - coding
+  - technical
+  - system_design
+  - behavioral
+probes:
+  - SQL depth (window functions, joins at scale, query plans)
+  - Batch versus streaming design and when to use each
+  - Data modelling (star schema, slowly changing dimensions, data vault)
+  - Orchestration, backfills, idempotent and re-runnable jobs
+  - Data quality, testing, lineage and observability
+  - Cost and performance on cloud warehouses and Spark
+question_seeds:
+  - Write SQL for the top three products per category per month, then make it fast on a billion rows
+  - Design a pipeline that ingests events in near real time and also supports daily backfills
+  - A daily job produced duplicates yesterday; how do you find the cause and prevent it
+  - Model orders, customers and price changes for analytics, including history
+  - How do you test data pipelines and alert on bad data before stakeholders notice
+  - Spark job is slow and spills to disk; how do you diagnose it
+pitfalls:
+  - Pipelines that cannot be re-run safely (not idempotent)
+  - No plan for late or out-of-order data
+  - Ignoring data quality and ownership
+  - Choosing streaming when batch meets the need, or the reverse, without saying why
+  - No cost awareness on warehouse queries
+tips:
+  - Talk about data volumes, freshness needs and consumers before tools
+  - Show how you make jobs idempotent and how backfills work
+  - Mention data contracts, tests and alerting as part of the design
+  - Keep a story about a data incident and what you changed afterwards
+terms:
+  - partitioning
+  - watermark
+  - exactly-once
+  - slowly changing dimension
+  - data contract
+  - medallion architecture

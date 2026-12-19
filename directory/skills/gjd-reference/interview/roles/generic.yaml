@@ -1,0 +1,36 @@
+# GJD interview pack (role): used when no other role pack matches the job.
+code: generic
+kind: role
+name: Any role (general interview practice)
+matches: []
+rounds_emphasis:
+  - recruiter_screen
+  - technical
+  - case_study
+  - behavioral
+  - hiring_manager
+  - executive
+probes:
+  - Depth in the core skills the JD names, with examples from real work
+  - Results you achieved and how you measured them
+  - How you solve problems you have not seen before
+  - Working with others, handling conflict and feedback
+  - Motivation for this role and company, and career plans
+question_seeds:
+  - Tell me about yourself in two minutes, focused on this role
+  - Walk me through the piece of work you are proudest of and your exact part in it
+  - Describe a problem in your field you solved without a clear answer
+  - Tell me about a disagreement with a colleague or manager and how it ended
+  - Why this company, and why now
+pitfalls:
+  - A long life story instead of a focused pitch
+  - Saying "we" without your own actions
+  - Results without numbers or evidence
+  - Speaking badly about a former employer
+  - Having no questions for the interviewer
+tips:
+  - Prepare a two-minute pitch and five STAR stories with results
+  - Read the JD again and prepare one example for each main requirement
+  - Ask the recruiter how many rounds there are and what each one covers
+  - Prepare three thoughtful questions about the team and the role
+terms: []

@@ -1,0 +1,3206 @@
+{
+ "company": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Company research (company-researcher output; .gjd/jobs/<job-id>/company.json and .gjd/cache/company/<slug>.json)",
+  "description": "Every claim carries a URL and a date. Built from web content, so all text is untrusted and length-limited.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "company",
+   "fetched_at",
+   "facts",
+   "claims",
+   "interview_reports",
+   "injection_flags"
+  ],
+  "properties": {
+   "company": {
+    "type": "string",
+    "maxLength": 120
+   },
+   "company_slug": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9-]{1,60}$"
+   },
+   "fetched_at": {
+    "type": "string",
+    "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+   },
+   "facts": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "industry": {
+      "$ref": "#/$defs/fact"
+     },
+     "size": {
+      "$ref": "#/$defs/fact"
+     },
+     "ownership": {
+      "$ref": "#/$defs/fact"
+     },
+     "funding": {
+      "$ref": "#/$defs/fact"
+     },
+     "headquarters": {
+      "$ref": "#/$defs/fact"
+     },
+     "founded": {
+      "$ref": "#/$defs/fact"
+     }
+    }
+   },
+   "tech_stack": {
+    "type": "array",
+    "maxItems": 30,
+    "items": {
+     "type": "string",
+     "maxLength": 60
+    }
+   },
+   "claims": {
+    "type": "array",
+    "maxItems": 40,
+    "items": {
+     "$ref": "#/$defs/claim"
+    }
+   },
+   "interview_reports": {
+    "type": "array",
+    "maxItems": 30,
+    "description": "Questions other candidates report being asked at this company",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "question",
+      "url",
+      "date"
+     ],
+     "properties": {
+      "question": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "round": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 80
+      },
+      "role": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 100
+      },
+      "url": {
+       "type": "string",
+       "pattern": "^https?://",
+       "maxLength": 500
+      },
+      "date": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "date_kind": {
+       "enum": [
+        "published",
+        "accessed"
+       ]
+      }
+     }
+    }
+   },
+   "injection_flags": {
+    "type": "array",
+    "maxItems": 20,
+    "items": {
+     "type": "string",
+     "maxLength": 200
+    }
+   },
+   "gaps": {
+    "type": "array",
+    "maxItems": 10,
+    "items": {
+     "type": "string",
+     "maxLength": 200
+    }
+   },
+   "interview_process": {
+    "type": [
+     "object",
+     "null"
+    ],
+    "additionalProperties": false,
+    "required": [
+     "rounds",
+     "url"
+    ],
+    "description": "Hiring steps candidates report for this company (and role, if known)",
+    "properties": {
+     "rounds": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "type"
+       ],
+       "properties": {
+        "type": {
+         "enum": [
+          "recruiter_screen",
+          "assessment",
+          "coding",
+          "technical",
+          "system_design",
+          "case_study",
+          "take_home",
+          "presentation",
+          "behavioral",
+          "hiring_manager",
+          "culture_fit",
+          "panel",
+          "executive",
+          "hr_final"
+         ]
+        },
+        "name": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "maxLength": 60
+        }
+       }
+      }
+     },
+     "reports": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https?://",
+      "maxLength": 500
+     },
+     "date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 30
+     }
+    }
+   }
+  },
+  "$defs": {
+   "fact": {
+    "type": [
+     "object",
+     "null"
+    ],
+    "additionalProperties": false,
+    "required": [
+     "value",
+     "url",
+     "date"
+    ],
+    "properties": {
+     "value": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https?://",
+      "maxLength": 500
+     },
+     "date": {
+      "type": "string",
+      "maxLength": 30
+     }
+    }
+   },
+   "claim": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "category",
+     "claim",
+     "url",
+     "date",
+     "date_kind"
+    ],
+    "properties": {
+     "category": {
+      "enum": [
+       "news",
+       "financials",
+       "culture",
+       "growth",
+       "stability",
+       "working_conditions",
+       "leadership",
+       "red_flag",
+       "other"
+      ]
+     },
+     "claim": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "sentiment": {
+      "enum": [
+       "positive",
+       "neutral",
+       "negative"
+      ]
+     },
+     "source_name": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 80
+     },
+     "url": {
+      "type": "string",
+      "pattern": "^https?://",
+      "maxLength": 500
+     },
+     "date": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "date_kind": {
+      "enum": [
+       "published",
+       "accessed"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "cv": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tailored CV (cv-tailor output; .gjd/jobs/<job-id>/cv.json)",
+  "description": "Every line points to verbatim evidence in .gjd/resume.md. The honesty check (F10) enforces it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "job_id",
+   "language",
+   "headline",
+   "summary",
+   "sections",
+   "skills",
+   "gaps_not_in_cv"
+  ],
+  "properties": {
+   "job_id": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"
+   },
+   "language": {
+    "type": "string",
+    "pattern": "^[a-z]{2}$"
+   },
+   "headline": {
+    "type": "string",
+    "maxLength": 120
+   },
+   "summary": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 3,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "text",
+      "evidence_refs"
+     ],
+     "properties": {
+      "text": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "evidence_refs": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "maxLength": 300
+       }
+      }
+     }
+    }
+   },
+   "sections": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "heading",
+      "entries"
+     ],
+     "properties": {
+      "heading": {
+       "type": "string",
+       "maxLength": 60
+      },
+      "entries": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "title",
+         "bullets"
+        ],
+        "properties": {
+         "title": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Role, employer and place as in the resume"
+         },
+         "dates": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "maxLength": 60
+         },
+         "bullets": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "text",
+            "evidence_ref",
+            "req_ids",
+            "emphasis"
+           ],
+           "properties": {
+            "text": {
+             "type": "string",
+             "maxLength": 300
+            },
+            "evidence_ref": {
+             "type": "string",
+             "maxLength": 300
+            },
+            "req_ids": {
+             "type": "array",
+             "items": {
+              "type": "string",
+              "pattern": "^[MN][0-9]{1,2}$"
+             }
+            },
+            "emphasis": {
+             "type": "boolean",
+             "description": "Moved up or reworded to target the JD; the mock will ask about it"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": {
+    "type": "array",
+    "maxItems": 40,
+    "items": {
+     "type": "string",
+     "maxLength": 60
+    }
+   },
+   "gaps_not_in_cv": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[MN][0-9]{1,2}$"
+    },
+    "description": "Requirements left out because the resume has no evidence; they belong in the plan"
+   },
+   "notes": {
+    "type": "array",
+    "maxItems": 10,
+    "items": {
+     "type": "string",
+     "maxLength": 300
+    }
+   }
+  }
+ },
+ "fit": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fit assessment (.gjd/jobs/<job-id>/fit.json)",
+  "description": "score and recommendation are computed with the fit formula (F1), never estimated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "job_id",
+   "items",
+   "seniority_gap",
+   "domain_gap"
+  ],
+  "properties": {
+   "job_id": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"
+   },
+   "items": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "req_id",
+      "kind",
+      "status",
+      "evidence_ref",
+      "note"
+     ],
+     "properties": {
+      "req_id": {
+       "type": "string",
+       "pattern": "^[MN][0-9]{1,2}$"
+      },
+      "kind": {
+       "enum": [
+        "must",
+        "nice"
+       ]
+      },
+      "status": {
+       "enum": [
+        "match",
+        "partial",
+        "missing"
+       ]
+      },
+      "evidence_ref": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 300,
+       "description": "Verbatim quote from .gjd/resume.md; null when missing"
+      },
+      "note": {
+       "type": "string",
+       "maxLength": 300
+      }
+     }
+    }
+   },
+   "seniority_gap": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 300
+   },
+   "domain_gap": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 300
+   },
+   "score": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "points",
+     "max",
+     "pct"
+    ],
+    "properties": {
+     "points": {
+      "type": "number",
+      "minimum": 0
+     },
+     "max": {
+      "type": "number",
+      "minimum": 0
+     },
+     "pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    }
+   },
+   "recommendation": {
+    "enum": [
+     "apply_now",
+     "apply_after_1m",
+     "consider_3m"
+    ]
+   }
+  }
+ },
+ "grading": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "mock-grader output (.gjd/sessions/<plan-id>/<session-id>.grades.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "session_id",
+   "grades"
+  ],
+  "properties": {
+   "session_id": {
+    "type": "string"
+   },
+   "grades": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "q_id",
+      "score",
+      "quote",
+      "rationale",
+      "borderline"
+     ],
+     "properties": {
+      "q_id": {
+       "type": "string",
+       "maxLength": 20
+      },
+      "score": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 4
+      },
+      "quote": {
+       "type": "string",
+       "maxLength": 500,
+       "description": "Verbatim words from the user's answer"
+      },
+      "rationale": {
+       "type": "string",
+       "maxLength": 800
+      },
+      "borderline": {
+       "type": "boolean"
+      },
+      "first_pass": {
+       "type": "array",
+       "maxItems": 2,
+       "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4
+       }
+      },
+      "story_id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^ST[0-9]{1,2}$",
+       "description": "The story from .gjd/stories.json the answer used, if any"
+      }
+     }
+    }
+   }
+  }
+ },
+ "injection-flags": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Injection scan result (.gjd/jobs/<job-id>/jd.flags.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "version",
+   "source",
+   "flags"
+  ],
+  "properties": {
+   "version": {
+    "type": "integer",
+    "enum": [
+     1
+    ]
+   },
+   "source": {
+    "type": "string"
+   },
+   "scanned_at": {
+    "type": "string"
+   },
+   "flags": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "type",
+      "line",
+      "excerpt"
+     ],
+     "properties": {
+      "type": {
+       "type": "string"
+      },
+      "line": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "excerpt": {
+       "type": "string",
+       "maxLength": 200
+      }
+     }
+    }
+   }
+  }
+ },
+ "jd-extracted": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Extracted JD (.gjd/jobs/<job-id>/jd.extracted.json)",
+  "description": "Fixed fields with length limits: the only form in which JD content reaches the main agent's planning steps.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "job_id",
+   "title",
+   "company",
+   "seniority",
+   "location",
+   "remote",
+   "domain",
+   "must_have",
+   "nice_to_have",
+   "salary",
+   "language",
+   "injection_flags"
+  ],
+  "properties": {
+   "job_id": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"
+   },
+   "title": {
+    "type": "string",
+    "maxLength": 120
+   },
+   "company": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 120
+   },
+   "seniority": {
+    "enum": [
+     "intern",
+     "junior",
+     "mid",
+     "senior",
+     "lead",
+     "principal",
+     "manager",
+     "director",
+     "executive",
+     "unknown"
+    ]
+   },
+   "location": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 120
+   },
+   "remote": {
+    "enum": [
+     "onsite",
+     "hybrid",
+     "remote",
+     "unknown"
+    ]
+   },
+   "domain": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 60
+   },
+   "role_family": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 60
+   },
+   "years_required": {
+    "type": [
+     "number",
+     "null"
+    ],
+    "minimum": 0,
+    "maximum": 40
+   },
+   "must_have": {
+    "type": "array",
+    "maxItems": 25,
+    "items": {
+     "$ref": "#/$defs/requirement"
+    }
+   },
+   "nice_to_have": {
+    "type": "array",
+    "maxItems": 25,
+    "items": {
+     "$ref": "#/$defs/requirement"
+    }
+   },
+   "salary": {
+    "type": [
+     "object",
+     "null"
+    ],
+    "additionalProperties": false,
+    "required": [
+     "min",
+     "max",
+     "currency",
+     "period"
+    ],
+    "properties": {
+     "min": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "max": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "currency": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[A-Z]{3}$"
+     },
+     "period": {
+      "enum": [
+       "month",
+       "year",
+       "hour",
+       null
+      ]
+     },
+     "basis": {
+      "enum": [
+       "gross",
+       "net",
+       "total_package",
+       "unknown",
+       null
+      ]
+     }
+    }
+   },
+   "language": {
+    "type": "string",
+    "pattern": "^[a-z]{2}$"
+   },
+   "injection_flags": {
+    "type": "array",
+    "maxItems": 30,
+    "items": {
+     "type": "string",
+     "maxLength": 200
+    }
+   },
+   "source": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "type"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "paste",
+       "file",
+       "url",
+       "scan"
+      ]
+     },
+     "ref": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 500
+     }
+    }
+   },
+   "extracted_at": {
+    "type": "string"
+   },
+   "interview_process": {
+    "type": [
+     "array",
+     "null"
+    ],
+    "maxItems": 10,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "type"
+     ],
+     "properties": {
+      "type": {
+       "enum": [
+        "recruiter_screen",
+        "assessment",
+        "coding",
+        "technical",
+        "system_design",
+        "case_study",
+        "take_home",
+        "presentation",
+        "behavioral",
+        "hiring_manager",
+        "culture_fit",
+        "panel",
+        "executive",
+        "hr_final"
+       ]
+      },
+      "name": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 60
+      }
+     }
+    },
+    "description": "Only when the JD itself describes its hiring steps; otherwise null"
+   }
+  },
+  "$defs": {
+   "requirement": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[MN][0-9]{1,2}$"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "category": {
+      "enum": [
+       "hard",
+       "soft",
+       "domain",
+       "credential",
+       "language",
+       "other"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "offer": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Extracted offer (offer-extractor output; .gjd/offers/<offer-id>/offer.json)",
+  "description": "Numbers exactly as the offer letter states them. The offer formula (F9) converts and compares.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "offer_id",
+   "company",
+   "role",
+   "currency",
+   "components",
+   "terms",
+   "injection_flags"
+  ],
+  "properties": {
+   "offer_id": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9-]{2,40}$"
+   },
+   "job_id": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "company": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 120
+   },
+   "role": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 120
+   },
+   "location": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 120
+   },
+   "currency": {
+    "type": "string",
+    "pattern": "^[A-Z]{3}$"
+   },
+   "start_date": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 30
+   },
+   "deadline": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 30,
+    "description": "Date by which the offer must be accepted, if stated"
+   },
+   "components": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 20,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "id",
+      "label",
+      "amount",
+      "period",
+      "guaranteed"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9_]{2,30}$",
+       "description": "A component id from the market pack (basic, housing, transport, bonus…) or other"
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 80
+      },
+      "amount": {
+       "type": "number",
+       "minimum": 0
+      },
+      "currency": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[A-Z]{3}$"
+      },
+      "period": {
+       "enum": [
+        "month",
+        "year",
+        "one_time"
+       ]
+      },
+      "guaranteed": {
+       "type": "boolean",
+       "description": "false for discretionary or target-based pay"
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 200
+      }
+     }
+    }
+   },
+   "terms": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "contract_type": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 60
+     },
+     "probation_months": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 24
+     },
+     "notice_days": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 365
+     },
+     "annual_leave_days": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 90
+     },
+     "working_hours": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 80
+     },
+     "remote_policy": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 120
+     },
+     "other": {
+      "type": "array",
+      "maxItems": 15,
+      "items": {
+       "type": "string",
+       "maxLength": 200
+      }
+     }
+    }
+   },
+   "conditions": {
+    "type": "array",
+    "maxItems": 15,
+    "items": {
+     "type": "string",
+     "maxLength": 200
+    }
+   },
+   "injection_flags": {
+    "type": "array",
+    "maxItems": 20,
+    "items": {
+     "type": "string",
+     "maxLength": 200
+    }
+   },
+   "fx": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "from",
+      "to",
+      "rate"
+     ],
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$"
+      },
+      "rate": {
+       "type": "number",
+       "minimum": 0
+      },
+      "url": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "date": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "plan": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Prep plan (.gjd/plans/<plan-id>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "version",
+   "plan_id",
+   "job_id",
+   "created_at",
+   "market",
+   "domain",
+   "items"
+  ],
+  "properties": {
+   "version": {
+    "type": "integer",
+    "enum": [
+     1
+    ]
+   },
+   "plan_id": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9-]{2,70}$"
+   },
+   "job_id": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9-]{2,60}$"
+   },
+   "created_at": {
+    "type": "string"
+   },
+   "market": {
+    "type": "string",
+    "pattern": "^[a-z0-9-]{2,20}$"
+   },
+   "country": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "pattern": "^[A-Z]{2}$"
+   },
+   "job_ids": {
+    "type": "array",
+    "maxItems": 20,
+    "items": {
+     "type": "string"
+    },
+    "description": "plan --all: the jobs this plan covers"
+   },
+   "domain": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 60
+   },
+   "summary": {
+    "type": "string",
+    "maxLength": 1000
+   },
+   "skipped": {
+    "type": "array",
+    "description": "Requirements left out by the domain lock, with the reason",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "req_id",
+      "reason"
+     ],
+     "properties": {
+      "req_id": {
+       "type": "string",
+       "maxLength": 10
+      },
+      "reason": {
+       "type": "string",
+       "maxLength": 200
+      }
+     }
+    }
+   },
+   "items": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 40,
+    "items": {
+     "$ref": "#/$defs/item"
+    }
+   },
+   "interview_packs": {
+    "type": "object",
+    "additionalProperties": false,
+    "description": "Role and domain packs used (interview/roles, interview/domains), from the pack choice in rules.md",
+    "properties": {
+     "role": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 60
+     },
+     "domain": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 60
+     }
+    }
+   },
+   "rounds": {
+    "type": "array",
+    "maxItems": 10,
+    "items": {
+     "$ref": "#/$defs/round"
+    },
+    "description": "Interview rounds to prepare for, from the rounds step in rules.md; each lists the items it tests"
+   }
+  },
+  "$defs": {
+   "item": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "type",
+     "skill",
+     "source",
+     "weight",
+     "horizon",
+     "level_now",
+     "level_target",
+     "weekly_hours",
+     "tasks",
+     "resources",
+     "mock_checkpoints"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[HS][0-9]{1,2}$"
+     },
+     "type": {
+      "enum": [
+       "hard",
+       "soft"
+      ]
+     },
+     "skill": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "source": {
+      "enum": [
+       "must_have_gap",
+       "must_have_partial",
+       "nice_to_have_gap",
+       "soft_skill",
+       "long_term"
+      ]
+     },
+     "req_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[MN][0-9]{1,2}$"
+     },
+     "req_refs": {
+      "type": "array",
+      "description": "plan --all: every job requirement this item covers",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "job_id",
+        "req_id"
+       ],
+       "properties": {
+        "job_id": {
+         "type": "string"
+        },
+        "req_id": {
+         "type": "string",
+         "pattern": "^[MN][0-9]{1,2}$"
+        }
+       }
+      }
+     },
+     "frequency": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "plan --all: number of jobs that need this item (set by the multi-job formula (F8))"
+     },
+     "weight": {
+      "type": "integer",
+      "enum": [
+       2,
+       3
+      ]
+     },
+     "horizon": {
+      "enum": [
+       "1m",
+       "3m",
+       "open"
+      ]
+     },
+     "level_now": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+     },
+     "level_target": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+     },
+     "weekly_hours": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 40
+     },
+     "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      }
+     },
+     "resources": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     "mock_checkpoints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+       "$ref": "#/$defs/checkpoint"
+      }
+     },
+     "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "attempts",
+       "last_score",
+       "best_score",
+       "status"
+      ],
+      "properties": {
+       "attempts": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "last_score": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 4
+       },
+       "best_score": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 4
+       },
+       "status": {
+        "enum": [
+         "not_started",
+         "needs_work",
+         "passing"
+        ]
+       }
+      }
+     },
+     "story_ids": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+       "type": "string",
+       "pattern": "^ST[0-9]{1,2}$"
+      },
+      "description": "Soft items: stories from .gjd/stories.json that answer this item"
+     }
+    }
+   },
+   "checkpoint": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "q_id",
+     "prompt_seed",
+     "rubric"
+    ],
+    "properties": {
+     "q_id": {
+      "type": "string",
+      "pattern": "^[HS][0-9]{1,2}-Q[0-9]{1,2}$"
+     },
+     "prompt_seed": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "star": {
+      "type": "boolean",
+      "description": "Grade with STAR (soft skills)"
+     },
+     "rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "criteria",
+       "levels"
+      ],
+      "properties": {
+       "criteria": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 6,
+        "items": {
+         "type": "string",
+         "maxLength": 200
+        }
+       },
+       "levels": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "4",
+         "3",
+         "2",
+         "1",
+         "0"
+        ],
+        "description": "A sample answer for each score",
+        "properties": {
+         "4": {
+          "type": "string",
+          "maxLength": 800
+         },
+         "3": {
+          "type": "string",
+          "maxLength": 800
+         },
+         "2": {
+          "type": "string",
+          "maxLength": 800
+         },
+         "1": {
+          "type": "string",
+          "maxLength": 800
+         },
+         "0": {
+          "type": "string",
+          "maxLength": 800
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "round": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "type",
+     "name",
+     "interviewer",
+     "focus",
+     "duration_min",
+     "source",
+     "item_ids"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^R[0-9]{1,2}$"
+     },
+     "type": {
+      "enum": [
+       "recruiter_screen",
+       "assessment",
+       "coding",
+       "technical",
+       "system_design",
+       "case_study",
+       "take_home",
+       "presentation",
+       "behavioral",
+       "hiring_manager",
+       "culture_fit",
+       "panel",
+       "executive",
+       "hr_final"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "interviewer": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "focus": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "duration_min": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 480
+     },
+     "optional": {
+      "type": "boolean"
+     },
+     "source": {
+      "enum": [
+       "jd",
+       "company_reports",
+       "market"
+      ]
+     },
+     "done_for_real": {
+      "type": "boolean"
+     },
+     "item_ids": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+       "type": "string",
+       "pattern": "^[HS][0-9]{1,2}$"
+      }
+     }
+    }
+   }
+  }
+ },
+ "profile": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GJD profile (.gjd/profile.json)",
+  "description": "Career facts only. No name, phone, email, address, date of birth or ID numbers: additionalProperties is false so such fields cannot be added.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "version",
+   "headline",
+   "years_experience",
+   "level",
+   "domains",
+   "skills",
+   "markets",
+   "salary",
+   "language",
+   "updated_at"
+  ],
+  "properties": {
+   "version": {
+    "type": "integer",
+    "enum": [
+     1
+    ]
+   },
+   "headline": {
+    "type": "string",
+    "minLength": 3,
+    "maxLength": 200
+   },
+   "years_experience": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 60
+   },
+   "level": {
+    "enum": [
+     "intern",
+     "junior",
+     "mid",
+     "senior",
+     "lead",
+     "principal",
+     "manager",
+     "director",
+     "executive"
+    ]
+   },
+   "roles": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 100
+    }
+   },
+   "domains": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 60
+    }
+   },
+   "skills": {
+    "type": "array",
+    "items": {
+     "$ref": "#/$defs/skill"
+    }
+   },
+   "achievements": {
+    "type": "array",
+    "items": {
+     "$ref": "#/$defs/achievement"
+    }
+   },
+   "markets": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "$ref": "#/$defs/market"
+    }
+   },
+   "salary": {
+    "$ref": "#/$defs/salary"
+   },
+   "language": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "resume",
+     "reply"
+    ],
+    "properties": {
+     "resume": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+     },
+     "reply": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+     }
+    }
+   },
+   "resume_file": {
+    "type": "string",
+    "maxLength": 300
+   },
+   "updated_at": {
+    "type": "string",
+    "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+   }
+  },
+  "$defs": {
+   "skill": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "level"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "0 none, 1 aware, 2 working, 3 strong, 4 expert"
+     },
+     "years": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 60
+     },
+     "evidence": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 300
+     }
+    }
+   },
+   "achievement": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "metric": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 100
+     },
+     "evidence": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 300
+     }
+    }
+   },
+   "market": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "code",
+     "country",
+     "location"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{2,20}$",
+      "description": "Market pack: file name in markets/ without .yaml; generic if no pack covers the country"
+     },
+     "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 country the user applies to, e.g. AE, VN, SG"
+     },
+     "location": {
+      "type": "string",
+      "maxLength": 100,
+      "description": "City and country as job boards write it, e.g. 'Dubai, United Arab Emirates'; 'Remote' for remote-only"
+     },
+     "remote": {
+      "type": "boolean",
+      "description": "Also look for remote jobs open to this country"
+     },
+     "salary": {
+      "$ref": "#/$defs/salary",
+      "description": "Salary expectations for this country; overrides the profile-level salary"
+     },
+     "primary": {
+      "type": "boolean"
+     }
+    }
+   },
+   "salary": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "currency",
+     "period",
+     "basis",
+     "min",
+     "target"
+    ],
+    "properties": {
+     "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+     },
+     "period": {
+      "enum": [
+       "month",
+       "year"
+      ]
+     },
+     "basis": {
+      "enum": [
+       "gross",
+       "net",
+       "total_package"
+      ]
+     },
+     "min": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "target": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     }
+    }
+   }
+  }
+ },
+ "questions": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Real interview questions (.gjd/jobs/<job-id>/questions.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "job_id",
+   "rounds"
+  ],
+  "properties": {
+   "job_id": {
+    "type": "string"
+   },
+   "rounds": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "date",
+      "round",
+      "questions"
+     ],
+     "properties": {
+      "date": {
+       "type": "string",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "round": {
+       "type": "string",
+       "maxLength": 120
+      },
+      "interviewer": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 120,
+       "description": "Role only, never a name"
+      },
+      "session_id": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "questions": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "question",
+         "item_id",
+         "score"
+        ],
+        "properties": {
+         "question": {
+          "type": "string",
+          "maxLength": 1000
+         },
+         "item_id": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "maxLength": 10
+         },
+         "score": {
+          "type": [
+           "integer",
+           "null"
+          ],
+          "minimum": 0,
+          "maximum": 4
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "resume-parsed": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "resume-parser subagent output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "language_resume",
+   "headline",
+   "years_experience",
+   "level",
+   "roles",
+   "domains",
+   "skills",
+   "achievements",
+   "resume_text"
+  ],
+  "properties": {
+   "language_resume": {
+    "type": "string",
+    "pattern": "^[a-z]{2}$"
+   },
+   "headline": {
+    "type": "string",
+    "maxLength": 200
+   },
+   "years_experience": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 60
+   },
+   "level": {
+    "enum": [
+     "intern",
+     "junior",
+     "mid",
+     "senior",
+     "lead",
+     "principal",
+     "manager",
+     "director",
+     "executive"
+    ]
+   },
+   "roles": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 100
+    }
+   },
+   "domains": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 60
+    }
+   },
+   "skills": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name",
+      "level"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "maxLength": 80
+      },
+      "level": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 4
+      },
+      "years": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 300
+      }
+     }
+    }
+   },
+   "achievements": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "text"
+     ],
+     "properties": {
+      "text": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "metric": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 100
+      },
+      "evidence": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 300
+      }
+     }
+    }
+   },
+   "locations_mentioned": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 100
+    }
+   },
+   "resume_text": {
+    "type": "string",
+    "minLength": 50,
+    "description": "Full resume as Markdown with contact details removed"
+   },
+   "notes": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 300
+    }
+   }
+  }
+ },
+ "salary-research": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Raw salary data per source (salary-researcher output; .gjd/jobs/<job-id>/salary.sources.json and .gjd/cache/salary/<key>.json)",
+  "description": "Numbers exactly as each source states them. The salary-merge formula (F2) converts and merges them into salary.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "role",
+   "level",
+   "market",
+   "location",
+   "fetched_at",
+   "sources",
+   "fx",
+   "injection_flags"
+  ],
+  "properties": {
+   "role": {
+    "type": "string",
+    "maxLength": 120
+   },
+   "level": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 60
+   },
+   "market": {
+    "type": "string",
+    "pattern": "^[a-z0-9-]{2,20}$"
+   },
+   "location": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 120
+   },
+   "fetched_at": {
+    "type": "string",
+    "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+   },
+   "sources": {
+    "type": "array",
+    "maxItems": 12,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name",
+      "url",
+      "date",
+      "currency",
+      "period",
+      "basis"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "maxLength": 120
+      },
+      "url": {
+       "type": "string",
+       "pattern": "^https?://",
+       "maxLength": 500
+      },
+      "date": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "currency": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$"
+      },
+      "period": {
+       "enum": [
+        "month",
+        "year",
+        "hour"
+       ]
+      },
+      "basis": {
+       "enum": [
+        "gross",
+        "net",
+        "total_package",
+        "base"
+       ]
+      },
+      "level": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 60
+      },
+      "sample_size": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "p25": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "p50": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "p75": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "p90": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "min": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "max": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0
+      },
+      "note": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 300
+      }
+     }
+    }
+   },
+   "fx": {
+    "type": "array",
+    "maxItems": 10,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "from",
+      "to",
+      "rate",
+      "url",
+      "date"
+     ],
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$"
+      },
+      "rate": {
+       "type": "number",
+       "minimum": 0
+      },
+      "url": {
+       "type": "string",
+       "pattern": "^https?://",
+       "maxLength": 500
+      },
+      "date": {
+       "type": "string",
+       "maxLength": 30
+      }
+     }
+    }
+   },
+   "injection_flags": {
+    "type": "array",
+    "maxItems": 20,
+    "items": {
+     "type": "string",
+     "maxLength": 200
+    }
+   }
+  }
+ },
+ "salary": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Market salary (.gjd/jobs/<job-id>/salary.json)",
+  "description": "Normalized to the profile's currency, period and basis. In the MVP the user supplies these numbers; salary-researcher fills them in a later version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "currency",
+   "period",
+   "basis",
+   "p25",
+   "p50",
+   "p75",
+   "p90",
+   "sources",
+   "confidence"
+  ],
+  "properties": {
+   "currency": {
+    "type": "string",
+    "pattern": "^[A-Z]{3}$"
+   },
+   "period": {
+    "enum": [
+     "month",
+     "year"
+    ]
+   },
+   "basis": {
+    "enum": [
+     "gross",
+     "net",
+     "total_package"
+    ]
+   },
+   "level": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 60
+   },
+   "p25": {
+    "type": [
+     "number",
+     "null"
+    ],
+    "minimum": 0
+   },
+   "p50": {
+    "type": [
+     "number",
+     "null"
+    ],
+    "minimum": 0
+   },
+   "p75": {
+    "type": [
+     "number",
+     "null"
+    ],
+    "minimum": 0
+   },
+   "p90": {
+    "type": [
+     "number",
+     "null"
+    ],
+    "minimum": 0
+   },
+   "sources": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name"
+     ],
+     "properties": {
+      "name": {
+       "type": "string",
+       "maxLength": 120
+      },
+      "url": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 500
+      },
+      "date": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 30
+      }
+     }
+    }
+   },
+   "confidence": {
+    "enum": [
+     "high",
+     "medium",
+     "low"
+    ]
+   },
+   "notes": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "maxLength": 300
+    }
+   }
+  }
+ },
+ "scan-hits": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Raw postings from one scan source (job-scout output, ats, jobspy; .gjd/scans/<scan-id>/<source>.json)",
+  "description": "Postings are third-party web content: untrusted data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "source",
+   "fetched_at",
+   "hits"
+  ],
+  "properties": {
+   "source": {
+    "enum": [
+     "xray",
+     "ats",
+     "jobspy"
+    ]
+   },
+   "fetched_at": {
+    "type": "string",
+    "pattern": "^\\d{4}-\\d{2}-\\d{2}"
+   },
+   "notes": {
+    "type": "array",
+    "maxItems": 60,
+    "items": {
+     "type": "string",
+     "maxLength": 300
+    }
+   },
+   "injection_flags": {
+    "type": "array",
+    "maxItems": 30,
+    "items": {
+     "type": "string",
+     "maxLength": 200
+    }
+   },
+   "hits": {
+    "type": "array",
+    "maxItems": 500,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "title",
+      "url"
+     ],
+     "properties": {
+      "title": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "company": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 120
+      },
+      "location": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 200
+      },
+      "url": {
+       "type": "string",
+       "pattern": "^https?://",
+       "maxLength": 1000
+      },
+      "site": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 40
+      },
+      "snippet": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 500
+      },
+      "description": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 40000
+      },
+      "posted": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 30
+      },
+      "remote": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "salary": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "min": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "max": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "currency": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "maxLength": 3
+        },
+        "period": {
+         "enum": [
+          "month",
+          "year",
+          "hour",
+          null
+         ]
+        }
+       }
+      },
+      "html_flags": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 60
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "scan": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Merged, ranked scan (.gjd/scans/<scan-id>.json), written by the scan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "version",
+   "scan_id",
+   "created_at",
+   "params",
+   "stats",
+   "jobs"
+  ],
+  "properties": {
+   "version": {
+    "type": "integer",
+    "enum": [
+     1
+    ]
+   },
+   "scan_id": {
+    "type": "string",
+    "pattern": "^\\d{6}-\\d{4}$"
+   },
+   "created_at": {
+    "type": "string"
+   },
+   "params": {
+    "type": "object"
+   },
+   "stats": {
+    "type": "object"
+   },
+   "notes": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "jobs": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "n",
+      "key",
+      "title",
+      "url",
+      "match_pct",
+      "new",
+      "has_description"
+     ],
+     "properties": {
+      "n": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "key": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string",
+       "maxLength": 200
+      },
+      "company": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "location": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "url": {
+       "type": "string"
+      },
+      "sites": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "sources": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "posted": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "remote": {
+       "type": [
+        "boolean",
+        "null"
+       ]
+      },
+      "salary": {
+       "type": [
+        "object",
+        "null"
+       ]
+      },
+      "match_pct": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "match_notes": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "new": {
+       "type": "boolean"
+      },
+      "first_seen": {
+       "type": "string"
+      },
+      "injection_flags": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "has_description": {
+       "type": "boolean"
+      },
+      "description": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "snippet": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "job_id": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "session": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mock or real interview session (.gjd/sessions/<plan-id>/<session-id>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "version",
+   "session_id",
+   "plan_id",
+   "job_id",
+   "kind",
+   "status",
+   "started_at",
+   "language",
+   "questions"
+  ],
+  "properties": {
+   "version": {
+    "type": "integer",
+    "enum": [
+     1
+    ]
+   },
+   "session_id": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9-]{2,40}$"
+   },
+   "plan_id": {
+    "type": "string"
+   },
+   "job_id": {
+    "type": "string"
+   },
+   "kind": {
+    "enum": [
+     "mock",
+     "real"
+    ]
+   },
+   "status": {
+    "enum": [
+     "in_progress",
+     "graded"
+    ]
+   },
+   "started_at": {
+    "type": "string"
+   },
+   "language": {
+    "type": "string",
+    "pattern": "^[a-z]{2}$"
+   },
+   "persona": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 300
+   },
+   "round": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "maxLength": 120,
+    "description": "Real interviews: round name"
+   },
+   "options": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "horizon": {
+      "enum": [
+       "1m",
+       "3m",
+       "open"
+      ]
+     },
+     "focus": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 20
+     },
+     "n": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+     },
+     "round": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 20
+     }
+    }
+   },
+   "questions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "q_id",
+      "item_id",
+      "question",
+      "answer"
+     ],
+     "properties": {
+      "q_id": {
+       "type": "string",
+       "maxLength": 20
+      },
+      "item_id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 10
+      },
+      "question": {
+       "type": "string",
+       "maxLength": 1000
+      },
+      "answer": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 12000
+      },
+      "follow_ups": {
+       "type": "array",
+       "maxItems": 3,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "question",
+         "answer"
+        ],
+        "properties": {
+         "question": {
+          "type": "string",
+          "maxLength": 1000
+         },
+         "answer": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "maxLength": 12000
+         }
+        }
+       }
+      },
+      "score": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 4
+      },
+      "quote": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 500
+      },
+      "rationale": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 800
+      },
+      "borderline": {
+       "type": "boolean"
+      },
+      "story_id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^ST[0-9]{1,2}$"
+      },
+      "round_id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^R[0-9]{1,2}$"
+      }
+     }
+    }
+   },
+   "anchor": {
+    "type": [
+     "object",
+     "null"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "anchor": {
+      "type": "number"
+     },
+     "ceiling": {
+      "type": "number"
+     },
+     "floor": {
+      "type": "number"
+     },
+     "currency": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "period": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "basis": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deduction_pct": {
+      "type": "number"
+     },
+     "hit_floor": {
+      "type": "boolean"
+     },
+     "confidence": {
+      "type": "string"
+     },
+     "previous_anchor": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   },
+   "round_id": {
+    "type": [
+     "string",
+     "null"
+    ],
+    "pattern": "^(R[0-9]{1,2}|loop)$",
+    "description": "Mock: the plan round simulated, or loop for the full process"
+   }
+  }
+ },
+ "stories": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Story bank (.gjd/stories.json)",
+  "description": "The user's real STAR+R stories for behavioral questions. Facts come from the resume (evidence_refs) or from the user; the honesty check (F10) enforces it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "version",
+   "updated_at",
+   "stories"
+  ],
+  "properties": {
+   "version": {
+    "type": "integer",
+    "enum": [
+     1
+    ]
+   },
+   "updated_at": {
+    "type": "string"
+   },
+   "stories": {
+    "type": "array",
+    "maxItems": 30,
+    "items": {
+     "$ref": "#/$defs/story"
+    }
+   }
+  },
+  "$defs": {
+   "story": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "title",
+     "competencies",
+     "skills",
+     "situation",
+     "task",
+     "action",
+     "result",
+     "reflection",
+     "evidence_refs",
+     "confirmed_by_user",
+     "source"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^ST[0-9]{1,2}$"
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "competencies": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+       "enum": [
+        "leadership",
+        "ownership",
+        "conflict",
+        "failure",
+        "influence",
+        "delivery",
+        "ambiguity",
+        "customer",
+        "teamwork",
+        "learning",
+        "innovation",
+        "prioritization",
+        "communication",
+        "pressure"
+       ]
+      }
+     },
+     "skills": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+       "type": "string",
+       "maxLength": 60
+      }
+     },
+     "situation": {
+      "type": "string",
+      "maxLength": 600
+     },
+     "task": {
+      "type": "string",
+      "maxLength": 600
+     },
+     "action": {
+      "type": "string",
+      "maxLength": 1200,
+      "description": "What the user did personally (I, not we)"
+     },
+     "result": {
+      "type": "string",
+      "maxLength": 600,
+      "description": "Outcome, with numbers where the user has them"
+     },
+     "reflection": {
+      "type": "string",
+      "maxLength": 600,
+      "description": "What the user learned or would do differently (the R in STAR+R)"
+     },
+     "evidence_refs": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "description": "Verbatim quotes from .gjd/resume.md"
+     },
+     "confirmed_by_user": {
+      "type": "boolean",
+      "description": "The user confirmed every fact and number in the story"
+     },
+     "source": {
+      "enum": [
+       "resume",
+       "user",
+       "debrief"
+      ]
+     },
+     "pitch": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 400,
+      "description": "A 30-second spoken version"
+     },
+     "best_score": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+     },
+     "used": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "session_id",
+        "q_id",
+        "score"
+       ],
+       "properties": {
+        "session_id": {
+         "type": "string"
+        },
+        "q_id": {
+         "type": "string",
+         "maxLength": 20
+        },
+        "score": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "minimum": 0,
+         "maximum": 4
+        },
+        "kind": {
+         "enum": [
+          "mock",
+          "real"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

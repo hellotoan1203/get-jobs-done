@@ -1,0 +1,21 @@
+# GJD interview pack (domain): used when no other domain pack matches the job.
+code: generic
+kind: domain
+name: Any industry
+matches: []
+probes:
+  - How the company makes money and who its customers are
+  - The industry's main rules, risks and recent changes
+  - How your experience transfers if you come from another industry
+question_seeds:
+  - What do you know about our business and our customers
+  - What trends do you see in this industry over the next two years
+  - How would your experience help in an industry you have not worked in
+pitfalls:
+  - Not having researched the company and its market
+  - Assuming one industry's rules apply everywhere
+tips:
+  - Read the company's recent news and its main products before every round
+  - Learn five key terms of the industry and use them naturally
+  - Prepare an answer on how your skills transfer if the industry is new to you
+terms: []

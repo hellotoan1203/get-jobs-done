@@ -1,0 +1,98 @@
+# GJD market pack: generic fallback for markets that have no pack yet.
+# Every salary result produced with this pack carries confidence: low.
+code: generic
+name: Generic (no market pack yet)
+locations: []
+countries: []   # any country without its own pack
+
+# --- /gjd:scan ---
+# X-ray targets used for every market.
+xray_sites:
+  - boards.greenhouse.io
+  - job-boards.greenhouse.io
+  - jobs.lever.co
+  - jobs.ashbyhq.com
+ats_boards: []
+jobspy_sites:
+  - indeed
+  - linkedin
+  - google
+# No fixed Indeed country: /gjd:scan uses the country name from the profile market
+# when JobSpy supports it, and skips Indeed otherwise.
+jobspy_country_indeed: null
+
+defaults:
+  currency: null        # use the currency of the user's profile
+  period: month
+  basis: gross
+  mock_language: en
+  confidence: low
+
+salary_sources:
+  - name: Levels.fyi
+    url: https://www.levels.fyi/
+  - name: Glassdoor
+    url: https://www.glassdoor.com/Salaries/
+
+job_boards:
+  - name: LinkedIn
+    domain: linkedin.com
+
+package:
+  components:
+    - id: base
+      note: Base salary.
+    - id: bonus
+      note: Ask whether the bonus is guaranteed and how it is calculated.
+    - id: benefits
+      note: Insurance, retirement contributions, leave.
+  notes:
+    - Check whether numbers are gross or net, and monthly or yearly, before comparing.
+
+negotiation:
+  culture: Unknown for this market; ask the user how offers are usually discussed locally.
+  tips:
+    - Confirm gross vs net and the pay period before discussing any number.
+    - If the employer names a number first, do not counter at once; reset it with market data, then give your number.
+
+# Always allowed, whatever the market. Subdomains included.
+webfetch_allowlist:
+  - levels.fyi
+  - glassdoor.com
+  - linkedin.com
+  - reuters.com
+  - bloomberg.com
+  - crunchbase.com
+  - wikipedia.org
+  - xe.com
+  - ecb.europa.eu
+
+# --- /gjd:plan and /gjd:mock: interview rounds ---
+# A typical process for this market. A process stated in the JD, or reported for the company, replaces it.
+# Round types: recruiter_screen, assessment, coding, technical, system_design, case_study, take_home,
+# presentation, behavioral, hiring_manager, culture_fit, panel, executive, hr_final.
+interview_culture: Unknown for this market; GJD uses a common international process.
+interview_rounds:
+  - type: recruiter_screen
+    name: Recruiter screen
+    interviewer: Recruiter
+    focus: background, motivation, salary expectation
+    duration_min: 30
+  - type: technical
+    name: Technical interview
+    interviewer: Engineer or team lead
+    focus: technical depth in the role's skills
+    duration_min: 60
+  - type: hiring_manager
+    name: Hiring manager
+    interviewer: Hiring manager
+    focus: fit, scope, past impact
+    duration_min: 45
+  - type: behavioral
+    name: Final or behavioral
+    interviewer: Senior leader or panel
+    focus: motivation, values, STAR examples
+    duration_min: 45
+interview_tips:
+  - Prepare a short pitch and five STAR stories with numbers.
+  - Ask the recruiter how many rounds there are and what each one covers.

@@ -1,0 +1,52 @@
+# GJD interview pack (role). Plain data only; reviewed packs are trusted input (tier T0).
+code: solution-architect
+kind: role
+name: Solution / Enterprise Architect
+matches:
+  - solution architect
+  - solutions architect
+  - enterprise architect
+  - technical architect
+  - software architect
+  - cloud architect
+  - integration architect
+  - architecture
+rounds_emphasis:
+  - recruiter_screen
+  - hiring_manager
+  - system_design
+  - presentation
+  - behavioral
+  - executive
+probes:
+  - Translating business goals into target architecture and roadmaps
+  - Integration patterns, event-driven design and legacy modernisation
+  - Non-functional requirements (security, availability, cost, compliance)
+  - Architecture decisions, trade-offs and how you document them
+  - Influencing without authority across teams, vendors and executives
+  - Governance that helps delivery instead of slowing it
+question_seeds:
+  - Design the target architecture to replace a legacy core system without a big-bang cutover
+  - Walk through an architecture decision you made, the options and why you rejected them
+  - How do you get several product teams to adopt a common API standard
+  - Present a solution to a non-technical executive in five minutes
+  - A vendor proposes a platform that conflicts with your target state; what do you do
+  - How do you make sure an architecture is actually followed during delivery
+pitfalls:
+  - Drawing boxes without stating requirements and constraints first
+  - Technology lists instead of trade-offs and risks
+  - No migration path or transition states
+  - Ignoring cost, security and operations
+  - Stories with no measurable business outcome
+tips:
+  - Open with goals, constraints and non-functional requirements, then options, then a recommendation
+  - Show transition architectures and how risk is reduced at each step
+  - Use architecture decision records as evidence of how you work
+  - Prepare a short presentation version of one real design for executives
+terms:
+  - architecture decision record
+  - strangler fig
+  - event-driven architecture
+  - TOGAF
+  - non-functional requirements
+  - total cost of ownership
