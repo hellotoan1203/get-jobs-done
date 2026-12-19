@@ -230,6 +230,7 @@ def build_directory(out: Path) -> Path:
         "license": "MIT",
         "homepage": "https://github.com/hellotoan1203/get-jobs-done",
         "repository": "https://github.com/hellotoan1203/get-jobs-done",
+        "privacyPolicyUrl": "https://github.com/hellotoan1203/get-jobs-done/blob/main/PRIVACY.md",
         "keywords": ["job-search", "interview", "salary", "career"],
     }
     write(out / ".claude-plugin" / "plugin.json", json.dumps(manifest, indent=2) + "\n")
@@ -238,6 +239,7 @@ def build_directory(out: Path) -> Path:
             shutil.copy(ROOT / ".claude-plugin" / icon, out / ".claude-plugin" / icon)
     write(out / "README.md", (LITE_SRC / "README.md").read_text(encoding="utf-8"))
     write(out / "LICENSE", (ROOT / "LICENSE").read_text(encoding="utf-8"))
+    write(out / "PRIVACY.md", (ROOT / "PRIVACY.md").read_text(encoding="utf-8"))
     for name in LITE_COMMANDS:
         text = (LITE_SRC / "skills" / f"{name}.md").read_text(encoding="utf-8")
         m = re.match(r"^---\n.*?\n---\n", text, re.DOTALL)

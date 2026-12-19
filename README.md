@@ -167,7 +167,7 @@ Tell GJD what you were asked and how you answered. You agree on the scores toget
   - Claude's own web search and web fetch, for job search, company research and salary data (fetch is limited to the allowlist above);
   - the public Greenhouse (`boards-api.greenhouse.io`) and Lever (`api.lever.co`) job APIs, from `/gjd:scan` and `/gjd:analyze`;
   - [JobSpy](https://github.com/speedyapply/JobSpy) (Indeed, LinkedIn, Google Jobs), only if you agree to install it. GJD asks first, then installs it with `pip` into its own virtual environment in the plugin data folder.
-- GJD sends nothing anywhere else: no analytics, no telemetry.
+- GJD sends nothing anywhere else: no analytics, no telemetry. Details in the [privacy policy](PRIVACY.md).
 
 ## Contributing
 

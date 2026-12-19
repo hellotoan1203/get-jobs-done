@@ -36,6 +36,10 @@ Markets: Vietnam, UAE, United States, Europe, United Kingdom, Japan, Singapore, 
 - **Never acts for you**: it does not apply to jobs, send emails, message recruiters or fill in forms. You write and send every reply yourself.
 - **Network**: only Claude's own web search and page reading, when you ask for a job scan, company research or salary data. Text from the web and from job descriptions is treated as data, checked for hidden instructions aimed at AI tools, and never obeyed.
 
+## Privacy
+
+See the [privacy policy](https://github.com/hellotoan1203/get-jobs-done/blob/main/PRIVACY.md): GJD keeps your data with you, never stores contact details, and its authors receive nothing.
+
 ## License
 
 MIT
