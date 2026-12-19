@@ -76,6 +76,8 @@ Paste a job description you already have, or let GJD search:
 
 You get a ranked list of recent postings, with new ones marked. The first time, GJD offers to install [JobSpy](https://github.com/speedyapply/JobSpy) for results from Indeed, LinkedIn and Google Jobs. You can say no; the scan still works.
 
+> **Windows 11:** Smart App Control (SAC) blocks the unsigned libraries JobSpy installs (numpy, pandas, pydantic-core…), so the JobSpy part of the scan fails with "An Application Control policy has blocked this file" or an `ImportError` / DLL load error. To use JobSpy, turn SAC off in **Windows Security → App & browser control → Smart App Control settings**. On many Windows versions SAC cannot be turned back on without resetting Windows, so decide first. With SAC on, run `/gjd:scan --no-jobspy`: Google search and the Greenhouse and Lever APIs still work.
+
 ### 4. Analyze the job
 
 Use a number from the scan, or paste the job description:
