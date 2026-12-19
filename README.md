@@ -37,6 +37,23 @@ Then, in Claude Code:
 /plugin install gjd@get-job-done
 ```
 
+### Use it on Claude on the web, Desktop or Cowork
+
+No terminal? **GJD Lite** is listed in the Claude directory:
+
+1. Open [GJD Lite in the Claude directory](https://claude.ai/plugins/id/9902cd43-3f0c-4f0d-9005-1e1f95015f2a%40anthropic-plugin-directory?via=directory) and click **Add**.
+2. In **Settings → Capabilities**, turn on **Code execution** (for exact scores and salary numbers) and **Web search** (for company and salary research).
+3. Start a new chat and ask in plain words:
+   - attach your resume: "Build my GJD profile from this resume";
+   - paste a job description: "Analyze this JD for me". At the end, GJD offers a prep plan;
+   - "Help me write STAR stories for behavioral questions";
+   - "Run a mock interview for round 1", or "mock the whole interview process";
+   - after a real interview: "Debrief my interview", then tell it the questions you were asked;
+   - attach an offer letter: "Compare this offer".
+4. **Save your progress.** Claude on the web does not keep files between chats. After each step, GJD gives you a **gjd-state.json** file: download it, and attach it at the start of your next chat to pick up where you left off. Tip: work inside a **Project** called "Job search".
+
+GJD Lite has no scripts or hooks, so Claude applies GJD's formulas itself. Its job search uses web search only; the Greenhouse, Lever and JobSpy sources need the Claude Code plugin.
+
 ## Getting started
 
 This guide takes you from your resume to a salary number. Each step takes a few minutes.
@@ -152,7 +169,7 @@ Tell GJD what you were asked and how you answered. You agree on the scores toget
 - **Try it first** with the fictional resume and job posts in [`examples/`](examples/):
   `/gjd:profile examples/resume.md`, then `/gjd:analyze examples/jd-solution-architect-dubai.md`.
 - **Several similar jobs?** `/gjd:plan --all` builds one plan that covers the skills most of them need.
-- **Not in Claude Code?** GJD Lite, in [`directory/`](directory/), is the edition for the Claude directory: skills and data only, no scripts or hooks, so Claude applies the formulas itself. GJD can also be built for ChatGPT, Gemini and claude.ai with `python build.py`. Job-board scanning needs the full Claude Code plugin.
+- **Not in Claude Code?** [GJD Lite](https://claude.ai/plugins/id/9902cd43-3f0c-4f0d-9005-1e1f95015f2a%40anthropic-plugin-directory?via=directory) (source in [`directory/`](directory/)) is the edition for the Claude directory: skills and data only, no scripts or hooks, so Claude applies the formulas itself. GJD can also be built for ChatGPT, Gemini and claude.ai with `python build.py`. Job-board scanning needs the full Claude Code plugin.
 
 ## What GJD runs and where data goes
 

@@ -6,13 +6,20 @@ This is the edition for the Claude directory: skills and data only, with no scri
 
 ## Install
 
-Install it from the Claude directory, or in Claude Code:
+- **Claude on the web, Desktop or Cowork:** open [GJD Lite in the Claude directory](https://claude.ai/plugins/id/9902cd43-3f0c-4f0d-9005-1e1f95015f2a%40anthropic-plugin-directory?via=directory) and click **Add**.
+- **Claude Code:** `/plugin install gjd-lite --marketplace hellotoan1203/get-jobs-done`. A plugin added on claude.ai also syncs to Claude Code when you sign in with the same account.
 
-```
-/plugin install gjd-lite --marketplace hellotoan1203/get-jobs-done
-```
+## Getting started
 
-Then start by sharing your resume and asking GJD to build your profile.
+1. In **Settings → Capabilities**, turn on **Code execution** (for exact scores and salary numbers) and **Web search** (for company and salary research).
+2. Start a new chat and ask in plain words:
+   - attach your resume: "Build my GJD profile from this resume";
+   - paste a job description: "Analyze this JD for me". At the end, GJD offers a prep plan;
+   - "Help me write STAR stories for behavioral questions";
+   - "Run a mock interview for round 1", or "mock the whole interview process";
+   - after a real interview: "Debrief my interview", then tell it the questions you were asked;
+   - attach an offer letter: "Compare this offer".
+3. **Save your progress.** Claude on the web does not keep files between chats. After each step, GJD gives you a **gjd-state.json** file: download it, and attach it at the start of your next chat to pick up where you left off. Tip: work inside a **Project** called "Job search".
 
 ## Commands
 
