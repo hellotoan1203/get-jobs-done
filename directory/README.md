@@ -1,3 +1,5 @@
+<p align="center"><img src=".claude-plugin/icon.png" alt="Get Job Done logo" width="160"></p>
+
 # Get Job Done Lite
 
 Plan-first interview prep and salary negotiation. GJD Lite analyzes a job description against your resume, builds a prep plan aimed at your gaps and split by interview round, runs mock interviews graded against that plan, keeps a story bank for behavioral questions, and turns the results into a salary number to anchor on.
