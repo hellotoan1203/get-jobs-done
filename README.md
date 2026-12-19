@@ -150,6 +150,23 @@ Tell GJD what you were asked and how you answered. You agree on the scores toget
 - **Several similar jobs?** `/gjd:plan --all` builds one plan that covers the skills most of them need.
 - **Not in Claude Code?** GJD can also be built for ChatGPT, Gemini and claude.ai with `python build.py`. Job scan needs Claude Code.
 
+## What GJD runs and where data goes
+
+- **Your data stays on your machine**, in `.gjd/` inside your job-search folder: profile, jobs, plans, mock sessions, stories. GJD never stores your name, email, phone, address, date of birth or ID numbers.
+- **GJD never acts for you.** It does not apply to jobs, send emails, message recruiters or fill in forms.
+- **Python scripts** in [`scripts/`](scripts/) do the maths (fit %, grades, plan progress, salary anchor), read Word files and check files against the [`schemas/`](schemas/). They use only the Python standard library.
+- **Hooks** ([`hooks/hooks.json`](hooks/hooks.json)) run [`scripts/gjd_hook.py`](scripts/gjd_hook.py). They act only on GJD's own subagents and on files in `.gjd/`, and do nothing anywhere else:
+  - before a GJD subagent reads a file: keep it inside `.gjd/` and the plugin folder;
+  - before a GJD subagent fetches a web page: allow only the sites in the market packs' `webfetch_allowlist`;
+  - after a file in `.gjd/` is written: check JSON files against their schema, refuse contact details in the profile, and scan job posts and web research for prompt injection;
+  - when a GJD subagent finishes: check that its answer matches its schema;
+  - when a session starts in a folder with a GJD profile: give Claude a short status of your search.
+- **Network access**, only when you run a command that needs it:
+  - Claude's own web search and web fetch, for job search, company research and salary data (fetch is limited to the allowlist above);
+  - the public Greenhouse (`boards-api.greenhouse.io`) and Lever (`api.lever.co`) job APIs, from `/gjd:scan` and `/gjd:analyze`;
+  - [JobSpy](https://github.com/speedyapply/JobSpy) (Indeed, LinkedIn, Google Jobs), only if you agree to install it. GJD asks first, then installs it with `pip` into its own virtual environment in the plugin data folder.
+- GJD sends nothing anywhere else: no analytics, no telemetry.
+
 ## Contributing
 
 Market packs for new countries and interview packs for new roles are the most welcome contributions. See [CONTRIBUTING.md](CONTRIBUTING.md).

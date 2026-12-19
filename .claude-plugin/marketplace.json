@@ -1,5 +1,6 @@
 {
   "name": "get-job-done",
+  "description": "Get Job Done (GJD): plan-first job search for Claude Code. Analyze job descriptions against your resume, build prep plans, practise graded mock interviews round by round, and negotiate salary.",
   "owner": {
     "name": "Get Job Done contributors"
   },
